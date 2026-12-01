@@ -205,8 +205,12 @@
       text-align: center;
       margin-bottom: 1.5rem;
     }
-    .section-title-box h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
-    .section-title-box p { color: var(--text-muted); font-size: 0.95rem; }
+    .section-title-box { margin-bottom:1.15rem; }
+    .section-title-box h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin:0 0 .35rem; }
+    .section-title-box p { color: var(--text-muted); font-size: 0.92rem; margin:0; }
+    .packages-section { background:#f1f5f9; border:1px solid #e2e8f0; border-radius:1.1rem; padding:1.5rem; margin-top:1.5rem; }
+    .pkg-card { padding:1.2rem; }
+    .pkg-card ul { margin:.65rem 0 1rem; }
     .packages-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -289,6 +293,33 @@
       gap: 1.5rem;
     }
     footer strong { color: var(--white); }
+
+    /* Destacados de la Semana */
+    .featured-section { max-width:1280px; margin:2.5rem auto; padding:0 1.5rem; }
+    .featured-heading { text-align:center; margin-bottom:1.25rem; }
+    .featured-heading h2 { color:var(--navy); font-size:clamp(1.5rem,3vw,2rem); margin:0 0 .35rem; }
+    .featured-heading p { color:#64748b; margin:0; }
+    .featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; }
+    .featured-card { overflow:hidden; background:#fff; border:1px solid #e2e8f0; border-radius:1rem; box-shadow:0 8px 24px rgba(15,23,42,.08); }
+    .featured-video-wrap { background:#0f172a; aspect-ratio:16/9; }
+    .featured-video-wrap video { display:block; width:100%; height:100%; object-fit:contain; }
+    .featured-copy { padding:1rem; }
+    .featured-business-heading { display:flex; align-items:center; gap:.7rem; margin:0 0 .55rem; min-height:48px; }
+    .featured-logo { width:46px; height:46px; flex:0 0 46px; object-fit:contain; border:1px solid #e2e8f0; border-radius:.65rem; background:#fff; padding:3px; }
+    .featured-copy h3 { color:var(--navy); margin:0; font-size:1.1rem; }
+    .featured-copy p { color:#475569; margin:0 0 .85rem; font-size:.9rem; white-space:pre-wrap; }
+    .featured-links { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .featured-links a { text-decoration:none; font-size:.82rem; font-weight:700; border-radius:.5rem; padding:.5rem .7rem; background:#e8f5ee; color:#166534; }
+    .featured-links a.facebook-link { background:#eaf1ff; color:#1d4ed8; }
+    .featured-empty { grid-column:1/-1; text-align:center; padding:1.5rem; color:#64748b; border:1px dashed #cbd5e1; border-radius:.8rem; }
+    .featured-admin-slot { border:1px solid #dbe3ee; border-radius:.8rem; padding:1rem; margin:.85rem 0; background:#f8fafc; }
+    .featured-admin-slot h4 { color:var(--navy); margin:0 0 .75rem; }
+    .featured-admin-slot .form-group { margin-bottom:.65rem; }
+    .featured-admin-actions { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:flex-end; }
+    .featured-current { color:#475569; font-size:.82rem; margin:.3rem 0 .7rem; }
+    @media(max-width:800px) { .featured-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:560px) { .featured-grid { grid-template-columns:1fr; } .featured-section { padding:0 1rem; } }
+
   </style>
 </head>
 <body>
@@ -301,7 +332,7 @@
       <p>Directorio Comercial, Servicios Profesionales y Mapa Digital Interactivo</p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-primary" id="adminLoginBtn" onclick="openLogin()">Acceso administrador</button><button class="btn btn-primary" id="addClientBtn" style="display:none" onclick="openModal()">+ Agregar negocio</button><button class="btn btn-primary" id="logoutBtn" style="display:none" onclick="signOutAdmin()">Cerrar sesión</button>
+      <button class="btn btn-primary" id="adminLoginBtn" onclick="openLogin()">Acceso administrador</button><button class="btn btn-primary" id="addClientBtn" style="display:none" onclick="openModal()">+ Agregar negocio</button><button class="btn btn-primary" id="featuredAdminBtn" style="display:none" onclick="openFeaturedAdmin()">Administrar destacados</button><button class="btn btn-primary" id="logoutBtn" style="display:none" onclick="signOutAdmin()">Cerrar sesión</button>
       <a class="btn btn-wa" href="https://wa.me/526131373729?text=Hola%20NEXUS%20SOLUCI%C3%93NES,%20quiero%20anunciar%20mi%20negocio%20en%20la%20Secci%C3%B3n%20Azul%20y%20Mapa%20Digital" target="_blank">Anúnciate por WhatsApp</a>
     </div>
   </div>
@@ -350,10 +381,20 @@
   </div>
 </main>
 
+<section class="featured-section" aria-labelledby="featuredTitle">
+  <div class="featured-heading">
+    <h2 id="featuredTitle">Destacados de la Semana</h2>
+    <p>Conoce los negocios y servicios que tenemos para ti en Loreto</p>
+  </div>
+  <div class="featured-grid" id="featuredPublicGrid">
+    <div class="featured-empty">Próximamente: conoce aquí los negocios destacados de la semana.</div>
+  </div>
+</section>
+
 <section class="packages-section">
   <div class="section-title-box">
-    <h2>Espacios Publicitarios en la Seccion Azul NEXUS</h2>
-    <p>Posiciona tu negocio frente a residentes, inversionistas y visitantes en Loreto y Baja California Sur</p>
+    <h2>Anúnciate en Sección Azul</h2>
+    <p>Haz que tu negocio destaque ante residentes y visitantes de Loreto y Baja California Sur.</p>
   </div>
   <div class="packages-grid">
     <div class="pkg-card">
@@ -497,6 +538,17 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="featuredAdminModal" onclick="if(event.target===this)closeFeaturedAdmin()">
+  <div class="modal-box" style="max-width:760px;width: min(760px, 94vw);">
+    <h3>Administrar Destacados de la Semana</h3>
+    <p style="color:#64748b;font-size:.88rem;margin-bottom:1rem;">Administra los tres espacios. Sube videos MP4 o WebM de hasta 100 MB.</p>
+    <div id="featuredAdminSlots"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+      <button type="button" class="btn" style="background:#e2e8f0;" onclick="closeFeaturedAdmin()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-inner">
     <div>
@@ -605,6 +657,7 @@ async function uploadBusinessImage(file, folder) {
     }
     document.getElementById('adminLoginBtn').style.display = isAdmin ? 'none' : 'inline-flex';
     document.getElementById('addClientBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+    document.getElementById('featuredAdminBtn').style.display = isAdmin ? 'inline-flex' : 'none';
     document.getElementById('logoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
     renderAll();
   }
@@ -760,12 +813,156 @@ async function uploadBusinessImage(file, folder) {
     const {error}=await db.from('negocios').delete().eq('id',id);
     if(error){alert('No se pudo eliminar: '+error.message);return;} await loadBusinesses();
   }
+  // DESTACADOS DE LA SEMANA: usa la misma sesión y autorización de administradora.
+  const FEATURED_BUCKET = 'destacados-videos';
+  let featuredItems = [];
+
+  function featuredWhatsapp(value) {
+    const digits = String(value || '').replace(/\D/g, '');
+    if (!digits) return '';
+    return 'https://wa.me/' + (digits.startsWith('52') ? digits : '52' + digits);
+  }
+
+  async function loadFeatured() {
+    const { data, error } = await db.from('destacados_semana')
+      .select('id,slot,nombre,descripcion,video_url,logo_url,whatsapp,facebook,activo')
+      .eq('activo', true).order('slot', { ascending: true });
+    const host = document.getElementById('featuredPublicGrid');
+    if (error) {
+      console.warn('No se pudieron cargar los destacados:', error.message);
+      host.innerHTML = '<div class="featured-empty">Los destacados estarán disponibles próximamente.</div>';
+      return;
+    }
+    featuredItems = data || [];
+    if (!featuredItems.length) {
+      host.innerHTML = '<div class="featured-empty">Próximamente: conoce aquí los negocios destacados de la semana.</div>';
+      return;
+    }
+    host.innerHTML = featuredItems.map(item => {
+      const whatsapp = featuredWhatsapp(item.whatsapp);
+      const facebook = /^https?:\/\//i.test(item.facebook || '') ? item.facebook : '';
+      return `<article class="featured-card">
+        <div class="featured-video-wrap"><video controls playsinline preload="metadata" src="${safeText(item.video_url)}"></video></div>
+        <div class="featured-copy"><div class="featured-business-heading">${item.logo_url ? `<img class="featured-logo" src="${safeText(item.logo_url)}" alt="Logotipo de ${safeText(item.nombre)}" loading="lazy">` : ''}<h3>${safeText(item.nombre)}</h3></div>
+          ${item.descripcion ? `<p>${safeText(item.descripcion)}</p>` : ''}
+          <div class="featured-links">
+            ${whatsapp ? `<a href="${safeText(whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+            ${facebook ? `<a class="facebook-link" href="${safeText(facebook)}" target="_blank" rel="noopener">Facebook</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+
+  async function openFeaturedAdmin() {
+    if (!isAdmin) { alert('Necesitas iniciar sesión como administradora.'); return; }
+    document.getElementById('featuredAdminModal').classList.add('open');
+    await renderFeaturedAdminSlots();
+  }
+
+  function closeFeaturedAdmin() {
+    document.getElementById('featuredAdminModal').classList.remove('open');
+  }
+
+  async function renderFeaturedAdminSlots() {
+    const host = document.getElementById('featuredAdminSlots');
+    const { data, error } = await db.from('destacados_semana')
+      .select('id,slot,nombre,descripcion,video_url,logo_url,whatsapp,facebook,activo').order('slot');
+    if (error) { host.innerHTML = `<p style="color:#b91c1c">No se pudieron consultar los destacados: ${safeText(error.message)}</p>`; return; }
+    const rows = data || [];
+    host.innerHTML = [1,2,3].map(slot => {
+      const item = rows.find(row => Number(row.slot) === slot) || {};
+      return `<section class="featured-admin-slot">
+        <h4>Espacio ${slot}</h4>
+        <div class="form-group"><label for="featuredName${slot}">Nombre del negocio</label>
+          <input id="featuredName${slot}" type="text" maxlength="100" value="${safeText(item.nombre || '')}" placeholder="Nombre del negocio"></div>
+        <div class="form-group"><label for="featuredDesc${slot}">Descripción</label>
+          <textarea id="featuredDesc${slot}" rows="2" maxlength="500" placeholder="Breve descripción">${safeText(item.descripcion || '')}</textarea></div>
+        <div class="form-group"><label for="featuredLogo${slot}">Logotipo del negocio (PNG, JPG o WebP)</label>
+          <input id="featuredLogo${slot}" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        ${item.logo_url ? `<div class="featured-current">Logotipo actual: <a href="${safeText(item.logo_url)}" target="_blank" rel="noopener">Ver logotipo</a></div>` : '<div class="featured-current">Todavía no hay logotipo cargado.</div>'}
+        <div class="form-row">
+          <div class="form-group"><label for="featuredWa${slot}">WhatsApp</label><input id="featuredWa${slot}" type="text" value="${safeText(item.whatsapp || '')}" placeholder="6131234567"></div>
+          <div class="form-group"><label for="featuredFb${slot}">Facebook (URL)</label><input id="featuredFb${slot}" type="url" value="${safeText(item.facebook || '')}" placeholder="https://facebook.com/..."></div>
+        </div>
+        <div class="form-group"><label for="featuredVideo${slot}">Video (MP4 o WebM, máximo 100 MB)</label>
+          <input id="featuredVideo${slot}" type="file" accept="video/mp4,video/webm"></div>
+        ${item.video_url ? `<div class="featured-current">Actualmente publicado: <a href="${safeText(item.video_url)}" target="_blank" rel="noopener">Ver video</a></div>` : '<div class="featured-current">Todavía no hay video publicado en este espacio.</div>'}
+        <div class="featured-admin-actions">
+          ${item.id ? `<button type="button" class="btn" style="background:#fee2e2;color:#991b1b" onclick="deleteFeatured(${slot})">Quitar destacado</button>` : ''}
+          <button type="button" class="btn btn-cobalt" onclick="saveFeatured(${slot})">Guardar espacio ${slot}</button>
+        </div>
+      </section>`;
+    }).join('');
+  }
+
+  async function saveFeatured(slot) {
+    if (!isAdmin) { alert('No tienes permisos para administrar destacados.'); return; }
+    const name = document.getElementById(`featuredName${slot}`).value.trim();
+    const description = document.getElementById(`featuredDesc${slot}`).value.trim();
+    const whatsapp = document.getElementById(`featuredWa${slot}`).value.trim();
+    const facebook = document.getElementById(`featuredFb${slot}`).value.trim();
+    const file = document.getElementById(`featuredVideo${slot}`).files[0];
+    const logoFile = document.getElementById(`featuredLogo${slot}`).files[0];
+    const existing = featuredItems.find(item => Number(item.slot) === Number(slot));
+    if (!name) { alert('Escribe el nombre del negocio.'); return; }
+    if (!file && !existing?.video_url) { alert('Selecciona un video para este espacio.'); return; }
+    if (file && !['video/mp4','video/webm'].includes(file.type)) { alert('El video debe estar en formato MP4 o WebM.'); return; }
+    if (file && file.size > 100 * 1024 * 1024) { alert('El video supera el límite de 100 MB.'); return; }
+    if (logoFile && !['image/png','image/jpeg','image/webp'].includes(logoFile.type)) { alert('El logotipo debe ser PNG, JPG o WebP.'); return; }
+    if (logoFile && logoFile.size > 5 * 1024 * 1024) { alert('El logotipo supera el límite de 5 MB.'); return; }
+    try {
+      let videoUrl = existing?.video_url || '';
+      let logoUrl = existing?.logo_url || '';
+      if (logoFile) {
+        const logoName = logoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const logoPath = `logos/slot-${slot}/${Date.now()}-${logoName}`;
+        const { data: logoUploaded, error: logoUploadError } = await db.storage.from(FEATURED_BUCKET).upload(logoPath, logoFile, { upsert: true, contentType: logoFile.type });
+        if (logoUploadError) throw logoUploadError;
+        const { data: logoPublic } = db.storage.from(FEATURED_BUCKET).getPublicUrl(logoUploaded.path);
+        logoUrl = logoPublic.publicUrl;
+      }
+      if (file) {
+        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const path = `slot-${slot}/${Date.now()}-${cleanName}`;
+        const { data: uploaded, error: uploadError } = await db.storage.from(FEATURED_BUCKET).upload(path, file, { upsert: true, contentType: file.type });
+        if (uploadError) throw uploadError;
+        const { data: publicData } = db.storage.from(FEATURED_BUCKET).getPublicUrl(uploaded.path);
+        videoUrl = publicData.publicUrl;
+      }
+      const { error } = await db.from('destacados_semana').upsert({
+        slot, nombre:name, descripcion:description, video_url:videoUrl, logo_url:logoUrl, whatsapp, facebook, activo:true, updated_at:new Date().toISOString()
+      }, { onConflict:'slot' });
+      if (error) throw error;
+      alert(`El espacio ${slot} se guardó correctamente.`);
+      await loadFeatured();
+      await renderFeaturedAdminSlots();
+    } catch (error) {
+      console.error(error);
+      alert('No se pudo guardar el destacado: ' + (error.message || error));
+    }
+  }
+
+  async function deleteFeatured(slot) {
+    if (!isAdmin || !confirm(`¿Quitar el destacado del espacio ${slot}?`)) return;
+    const { error } = await db.from('destacados_semana').delete().eq('slot', slot);
+    if (error) { alert('No se pudo quitar: ' + error.message); return; }
+    await loadFeatured();
+    await renderFeaturedAdminSlots();
+  }
+
+  window.openFeaturedAdmin = openFeaturedAdmin;
+  window.closeFeaturedAdmin = closeFeaturedAdmin;
+  window.saveFeatured = saveFeatured;
+  window.deleteFeatured = deleteFeatured;
+
   document.addEventListener('DOMContentLoaded', async () => {
     if (SUPABASE_ANON_KEY === 'PEGA_AQUI_TU_CLAVE_PUBLISHABLE_DE_SUPABASE') {
       document.getElementById('directoryList').innerHTML='<p style="padding:1rem;color:#b91c1c">Falta configurar la clave publishable de Supabase para conectar el directorio.</p>';
       return;
     }
     await refreshAdminStatus();
+    await loadFeatured();
     db.auth.onAuthStateChange(() => { setTimeout(refreshAdminStatus,0); });
   });
 </script>
