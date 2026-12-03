@@ -205,12 +205,8 @@
       text-align: center;
       margin-bottom: 1.5rem;
     }
-    .section-title-box { margin-bottom:1.15rem; }
-    .section-title-box h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin:0 0 .35rem; }
-    .section-title-box p { color: var(--text-muted); font-size: 0.92rem; margin:0; }
-    .packages-section { background:#f1f5f9; border:1px solid #e2e8f0; border-radius:1.1rem; padding:1.5rem; margin-top:1.5rem; }
-    .pkg-card { padding:1.2rem; }
-    .pkg-card ul { margin:.65rem 0 1rem; }
+    .section-title-box h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .section-title-box p { color: var(--text-muted); font-size: 0.95rem; }
     .packages-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -256,6 +252,18 @@
       padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
+    /* El panel de administración de destacados debe permanecer oculto hasta que la administradora lo abra. */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(10, 37, 64, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
     .modal-box {
       background: var(--white);
       border-radius: 0.9rem;
@@ -304,9 +312,7 @@
     .featured-video-wrap { background:#0f172a; aspect-ratio:16/9; }
     .featured-video-wrap video { display:block; width:100%; height:100%; object-fit:contain; }
     .featured-copy { padding:1rem; }
-    .featured-business-heading { display:flex; align-items:center; gap:.7rem; margin:0 0 .55rem; min-height:48px; }
-    .featured-logo { width:46px; height:46px; flex:0 0 46px; object-fit:contain; border:1px solid #e2e8f0; border-radius:.65rem; background:#fff; padding:3px; }
-    .featured-copy h3 { color:var(--navy); margin:0; font-size:1.1rem; }
+    .featured-copy h3 { color:var(--navy); margin:0 0 .4rem; font-size:1.1rem; }
     .featured-copy p { color:#475569; margin:0 0 .85rem; font-size:.9rem; white-space:pre-wrap; }
     .featured-links { display:flex; flex-wrap:wrap; gap:.5rem; }
     .featured-links a { text-decoration:none; font-size:.82rem; font-weight:700; border-radius:.5rem; padding:.5rem .7rem; background:#e8f5ee; color:#166534; }
@@ -320,6 +326,30 @@
     @media(max-width:800px) { .featured-grid { grid-template-columns:1fr 1fr; } }
     @media(max-width:560px) { .featured-grid { grid-template-columns:1fr; } .featured-section { padding:0 1rem; } }
 
+
+    /* Directorio General: vista independiente tipo hoja de cálculo */
+    .top-directory-switch { display:flex; gap:.55rem; flex-wrap:wrap; align-items:center; }
+    .top-directory-switch .btn.active { background:#fff; color:var(--navy); border:2px solid #fff; }
+    #generalDirectoryView { display:none; max-width:1200px; margin:1.5rem auto 3rem; padding:0 1rem; }
+    .general-toolbar { background:#fff; border:1px solid #dbe3ee; border-radius:1rem; padding:1rem; margin-bottom:1rem; box-shadow:0 4px 16px #0f172a0a; }
+    .general-toolbar h2 { color:var(--navy); margin-bottom:.25rem; }
+    .general-toolbar p { color:#64748b; font-size:.9rem; margin-bottom:.85rem; }
+    .general-filters { display:grid; grid-template-columns:minmax(220px,1fr) minmax(200px,280px); gap:.65rem; }
+    .general-filters input,.general-filters select { width:100%; padding:.8rem .9rem; border:1px solid #cbd5e1; border-radius:.65rem; font:inherit; background:white; }
+    .general-table-wrap { overflow-x:auto; background:#fff; border:1px solid #dbe3ee; border-radius:.9rem; }
+    .general-table { width:100%; border-collapse:collapse; min-width:560px; }
+    .general-table th { background:#0a2540; color:#fff; text-align:left; padding:.85rem; font-size:.85rem; }
+    .general-table td { padding:.75rem .85rem; border-bottom:1px solid #e2e8f0; font-size:.9rem; }
+    .general-table tr:last-child td { border-bottom:0; }
+    .general-table tbody tr:hover { background:#f1f7ff; }
+    .general-table a { color:#1d4ed8; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .general-table a:hover { text-decoration:underline; }
+    .general-pagination { display:flex; justify-content:space-between; align-items:center; gap:.7rem; flex-wrap:wrap; padding:1rem 0; color:#475569; font-size:.9rem; }
+    .general-pagination .page-actions { display:flex; gap:.45rem; }
+    .general-pagination button { border:0; border-radius:.55rem; padding:.55rem .85rem; background:#1d4ed8; color:white; font-weight:700; cursor:pointer; }
+    .general-pagination button:disabled { opacity:.4; cursor:not-allowed; }
+    @media(max-width:600px) { .general-filters { grid-template-columns:1fr; } .top-directory-switch { width:100%; } }
+
   </style>
 </head>
 <body>
@@ -332,11 +362,37 @@
       <p>Directorio Comercial, Servicios Profesionales y Mapa Digital Interactivo</p>
     </div>
     <div class="header-actions">
+      <div class="top-directory-switch">
+        <button class="btn btn-primary active" id="sectionAzulTab" onclick="showDirectoryMode('azul')">Sección Azul</button>
+        <button class="btn btn-primary" id="generalDirectoryTab" onclick="showDirectoryMode('general')">Directorio General</button>
+      </div>
       <button class="btn btn-primary" id="adminLoginBtn" onclick="openLogin()">Acceso administrador</button><button class="btn btn-primary" id="addClientBtn" style="display:none" onclick="openModal()">+ Agregar negocio</button><button class="btn btn-primary" id="featuredAdminBtn" style="display:none" onclick="openFeaturedAdmin()">Administrar destacados</button><button class="btn btn-primary" id="logoutBtn" style="display:none" onclick="signOutAdmin()">Cerrar sesión</button>
       <a class="btn btn-wa" href="https://wa.me/526131373729?text=Hola%20NEXUS%20SOLUCI%C3%93NES,%20quiero%20anunciar%20mi%20negocio%20en%20la%20Secci%C3%B3n%20Azul%20y%20Mapa%20Digital" target="_blank">Anúnciate por WhatsApp</a>
     </div>
   </div>
 </header>
+
+
+<section id="generalDirectoryView" aria-label="Directorio General">
+  <div class="general-toolbar">
+    <h2>Directorio General de Loreto</h2>
+    <p>Consulta y encuentra negocios y servicios por nombre, teléfono o categoría.</p>
+    <div class="general-filters">
+      <input id="generalSearch" type="search" placeholder="Buscar negocio, teléfono o servicio..." oninput="renderGeneralDirectory()" />
+      <select id="generalCategory" onchange="renderGeneralDirectory()"><option value="">Todas las categorías</option></select>
+    </div>
+  </div>
+  <div class="general-table-wrap">
+    <table class="general-table">
+      <thead><tr><th>Nombre del negocio</th><th>Teléfono</th><th>Categoría</th><th id="generalActionsHeader" style="display:none">Administrar</th></tr></thead>
+      <tbody id="generalDirectoryRows"><tr><td colspan="3">Cargando directorio...</td></tr></tbody>
+    </table>
+  </div>
+  <div class="general-pagination">
+    <span id="generalCount">Cargando registros...</span>
+    <div class="page-actions"><button id="generalPrev" onclick="changeGeneralPage(-1)" disabled>Anterior</button><button id="generalNext" onclick="changeGeneralPage(1)" disabled>Siguiente</button></div>
+  </div>
+</section>
 
 <section class="controls-bar">
   <div class="search-row">
@@ -384,7 +440,7 @@
 <section class="featured-section" aria-labelledby="featuredTitle">
   <div class="featured-heading">
     <h2 id="featuredTitle">Destacados de la Semana</h2>
-    <p>"Loreto tiene todo lo que necesitas! Descubre negocios, servicios y experiencias cerca de ti..."</p>
+    <p>Conoce los negocios y servicios que tenemos para ti en Loreto</p>
   </div>
   <div class="featured-grid" id="featuredPublicGrid">
     <div class="featured-empty">Próximamente: conoce aquí los negocios destacados de la semana.</div>
@@ -393,8 +449,8 @@
 
 <section class="packages-section">
   <div class="section-title-box">
-    <h2>Anúnciate en Sección Azul</h2>
-    <p>"Haz que mas personas conozcan tu negocio. Conecta con nuevos clientes!".</p>
+    <h2>Espacios Publicitarios en la Seccion Azul NEXUS</h2>
+    <p>Posiciona tu negocio frente a residentes, inversionistas y visitantes en Loreto y Baja California Sur</p>
   </div>
   <div class="packages-grid">
     <div class="pkg-card">
@@ -538,7 +594,7 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="featuredAdminModal" onclick="if(event.target===this)closeFeaturedAdmin()">
+<div class="modal-overlay" id="featuredAdminModal" onclick="if(event.target===this)closeFeaturedAdmin()">
   <div class="modal-box" style="max-width:760px;width: min(760px, 94vw);">
     <h3>Administrar Destacados de la Semana</h3>
     <p style="color:#64748b;font-size:.88rem;margin-bottom:1rem;">Administra los tres espacios. Sube videos MP4 o WebM de hasta 100 MB.</p>
@@ -660,6 +716,7 @@ async function uploadBusinessImage(file, folder) {
     document.getElementById('featuredAdminBtn').style.display = isAdmin ? 'inline-flex' : 'none';
     document.getElementById('logoutBtn').style.display = isAdmin ? 'inline-flex' : 'none';
     renderAll();
+    if (generalLoaded) { document.getElementById('generalActionsHeader').style.display = isAdmin ? '' : 'none'; renderGeneralDirectory(); }
   }
   function setCategory(cat, btn) {
     activeCategory = cat;
@@ -825,7 +882,7 @@ async function uploadBusinessImage(file, folder) {
 
   async function loadFeatured() {
     const { data, error } = await db.from('destacados_semana')
-      .select('id,slot,nombre,descripcion,video_url,logo_url,whatsapp,facebook,activo')
+      .select('id,slot,nombre,descripcion,video_url,whatsapp,facebook,activo')
       .eq('activo', true).order('slot', { ascending: true });
     const host = document.getElementById('featuredPublicGrid');
     if (error) {
@@ -843,7 +900,7 @@ async function uploadBusinessImage(file, folder) {
       const facebook = /^https?:\/\//i.test(item.facebook || '') ? item.facebook : '';
       return `<article class="featured-card">
         <div class="featured-video-wrap"><video controls playsinline preload="metadata" src="${safeText(item.video_url)}"></video></div>
-        <div class="featured-copy"><div class="featured-business-heading">${item.logo_url ? `<img class="featured-logo" src="${safeText(item.logo_url)}" alt="Logotipo de ${safeText(item.nombre)}" loading="lazy">` : ''}<h3>${safeText(item.nombre)}</h3></div>
+        <div class="featured-copy"><h3>${safeText(item.nombre)}</h3>
           ${item.descripcion ? `<p>${safeText(item.descripcion)}</p>` : ''}
           <div class="featured-links">
             ${whatsapp ? `<a href="${safeText(whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
@@ -867,7 +924,7 @@ async function uploadBusinessImage(file, folder) {
   async function renderFeaturedAdminSlots() {
     const host = document.getElementById('featuredAdminSlots');
     const { data, error } = await db.from('destacados_semana')
-      .select('id,slot,nombre,descripcion,video_url,logo_url,whatsapp,facebook,activo').order('slot');
+      .select('id,slot,nombre,descripcion,video_url,whatsapp,facebook,activo').order('slot');
     if (error) { host.innerHTML = `<p style="color:#b91c1c">No se pudieron consultar los destacados: ${safeText(error.message)}</p>`; return; }
     const rows = data || [];
     host.innerHTML = [1,2,3].map(slot => {
@@ -878,9 +935,6 @@ async function uploadBusinessImage(file, folder) {
           <input id="featuredName${slot}" type="text" maxlength="100" value="${safeText(item.nombre || '')}" placeholder="Nombre del negocio"></div>
         <div class="form-group"><label for="featuredDesc${slot}">Descripción</label>
           <textarea id="featuredDesc${slot}" rows="2" maxlength="500" placeholder="Breve descripción">${safeText(item.descripcion || '')}</textarea></div>
-        <div class="form-group"><label for="featuredLogo${slot}">Logotipo del negocio (PNG, JPG o WebP)</label>
-          <input id="featuredLogo${slot}" type="file" accept="image/png,image/jpeg,image/webp"></div>
-        ${item.logo_url ? `<div class="featured-current">Logotipo actual: <a href="${safeText(item.logo_url)}" target="_blank" rel="noopener">Ver logotipo</a></div>` : '<div class="featured-current">Todavía no hay logotipo cargado.</div>'}
         <div class="form-row">
           <div class="form-group"><label for="featuredWa${slot}">WhatsApp</label><input id="featuredWa${slot}" type="text" value="${safeText(item.whatsapp || '')}" placeholder="6131234567"></div>
           <div class="form-group"><label for="featuredFb${slot}">Facebook (URL)</label><input id="featuredFb${slot}" type="url" value="${safeText(item.facebook || '')}" placeholder="https://facebook.com/..."></div>
@@ -903,25 +957,13 @@ async function uploadBusinessImage(file, folder) {
     const whatsapp = document.getElementById(`featuredWa${slot}`).value.trim();
     const facebook = document.getElementById(`featuredFb${slot}`).value.trim();
     const file = document.getElementById(`featuredVideo${slot}`).files[0];
-    const logoFile = document.getElementById(`featuredLogo${slot}`).files[0];
     const existing = featuredItems.find(item => Number(item.slot) === Number(slot));
     if (!name) { alert('Escribe el nombre del negocio.'); return; }
     if (!file && !existing?.video_url) { alert('Selecciona un video para este espacio.'); return; }
     if (file && !['video/mp4','video/webm'].includes(file.type)) { alert('El video debe estar en formato MP4 o WebM.'); return; }
     if (file && file.size > 100 * 1024 * 1024) { alert('El video supera el límite de 100 MB.'); return; }
-    if (logoFile && !['image/png','image/jpeg','image/webp'].includes(logoFile.type)) { alert('El logotipo debe ser PNG, JPG o WebP.'); return; }
-    if (logoFile && logoFile.size > 5 * 1024 * 1024) { alert('El logotipo supera el límite de 5 MB.'); return; }
     try {
       let videoUrl = existing?.video_url || '';
-      let logoUrl = existing?.logo_url || '';
-      if (logoFile) {
-        const logoName = logoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const logoPath = `logos/slot-${slot}/${Date.now()}-${logoName}`;
-        const { data: logoUploaded, error: logoUploadError } = await db.storage.from(FEATURED_BUCKET).upload(logoPath, logoFile, { upsert: true, contentType: logoFile.type });
-        if (logoUploadError) throw logoUploadError;
-        const { data: logoPublic } = db.storage.from(FEATURED_BUCKET).getPublicUrl(logoUploaded.path);
-        logoUrl = logoPublic.publicUrl;
-      }
       if (file) {
         const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
         const path = `slot-${slot}/${Date.now()}-${cleanName}`;
@@ -931,7 +973,7 @@ async function uploadBusinessImage(file, folder) {
         videoUrl = publicData.publicUrl;
       }
       const { error } = await db.from('destacados_semana').upsert({
-        slot, nombre:name, descripcion:description, video_url:videoUrl, logo_url:logoUrl, whatsapp, facebook, activo:true, updated_at:new Date().toISOString()
+        slot, nombre:name, descripcion:description, video_url:videoUrl, whatsapp, facebook, activo:true, updated_at:new Date().toISOString()
       }, { onConflict:'slot' });
       if (error) throw error;
       alert(`El espacio ${slot} se guardó correctamente.`);
@@ -955,6 +997,110 @@ async function uploadBusinessImage(file, folder) {
   window.closeFeaturedAdmin = closeFeaturedAdmin;
   window.saveFeatured = saveFeatured;
   window.deleteFeatured = deleteFeatured;
+
+
+  // Vista alternable del Directorio General (tabla independiente de negocios con mapa).
+  let generalRows = [];
+  let generalPage = 1;
+  const GENERAL_PAGE_SIZE = 25;
+  let generalLoaded = false;
+  let generalEditingId = null;
+
+  function showDirectoryMode(mode) {
+    const general = mode === 'general';
+    document.getElementById('generalDirectoryView').style.display = general ? 'block' : 'none';
+    ['.controls-bar','.main-grid','.featured-section','.packages-section','footer'].forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => el.style.display = general ? 'none' : '');
+    });
+    document.getElementById('sectionAzulTab').classList.toggle('active', !general);
+    document.getElementById('generalDirectoryTab').classList.toggle('active', general);
+    if (general && !generalLoaded) loadGeneralDirectory();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  async function loadGeneralDirectory() {
+    const body = document.getElementById('generalDirectoryRows');
+    body.innerHTML = '<tr><td colspan="3">Cargando directorio...</td></tr>';
+    const { data, error } = await db.from('directorio_general').select('id,nombre,telefono,categoria').order('nombre', {ascending:true});
+    if (error) {
+      console.error('Error al cargar Directorio General:', error);
+      body.innerHTML = `<tr><td colspan="3" style="color:#b91c1c">No se pudo cargar el directorio. Revisa los permisos de lectura de la tabla en Supabase (RLS).</td></tr>`;
+      document.getElementById('generalCount').textContent = 'Error al cargar registros';
+      return;
+    }
+    generalRows = data || [];
+    generalLoaded = true;
+    document.getElementById('generalActionsHeader').style.display = isAdmin ? '' : 'none';
+    const categories = [...new Set(generalRows.map(r => String(r.categoria || '').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+    const select = document.getElementById('generalCategory');
+    select.innerHTML = '<option value="">Todas las categorías</option>' + categories.map(c => `<option value="${safeText(c)}">${safeText(c)}</option>`).join('');
+    renderGeneralDirectory();
+  }
+
+  function renderGeneralDirectory() {
+    const query = (document.getElementById('generalSearch')?.value || '').toLocaleLowerCase('es').trim();
+    const category = document.getElementById('generalCategory')?.value || '';
+    const filtered = generalRows.filter(r => {
+      const text = [r.nombre,r.telefono,r.categoria].map(v => String(v || '').toLocaleLowerCase('es')).join(' ');
+      return (!query || text.includes(query)) && (!category || r.categoria === category);
+    });
+    const pages = Math.max(1, Math.ceil(filtered.length / GENERAL_PAGE_SIZE));
+    generalPage = Math.min(generalPage, pages);
+    const start = (generalPage - 1) * GENERAL_PAGE_SIZE;
+    const pageRows = filtered.slice(start, start + GENERAL_PAGE_SIZE);
+    const body = document.getElementById('generalDirectoryRows');
+    body.innerHTML = pageRows.length ? pageRows.map(r => {
+      const phone = String(r.telefono || '').trim();
+      const digits = phone.replace(/\D/g,'');
+      if (isAdmin && String(generalEditingId) === String(r.id)) {
+        return `<tr><td><input id="generalEditName" value="${safeText(r.nombre || '')}" style="width:100%;min-width:130px"></td><td><input id="generalEditPhone" value="${safeText(r.telefono || '')}" style="width:100%;min-width:110px"></td><td><input id="generalEditCategory" value="${safeText(r.categoria || '')}" style="width:100%;min-width:120px"></td><td><button class="btn btn-cobalt btn-xs" onclick="saveGeneralRow('${safeText(r.id)}')">Guardar</button> <button class="btn btn-xs" style="background:#e2e8f0" onclick="cancelGeneralEdit()">Cancelar</button></td></tr>`;
+      }
+      const phoneCell = phone ? (digits ? `<a href="tel:${safeText(digits)}">${safeText(phone)}</a>` : safeText(phone)) : '—';
+      return `<tr><td>${safeText(r.nombre || '')}</td><td>${phoneCell}</td><td>${safeText(r.categoria || '')}</td>${isAdmin ? `<td><button class="btn btn-cobalt btn-xs" onclick="editGeneralRow('${safeText(r.id)}')">Editar</button></td>` : ''}</tr>`;
+    }).join('') : `<tr><td colspan="${isAdmin ? 4 : 3}" style="text-align:center;color:#64748b">No se encontraron negocios.</td></tr>`;
+    document.getElementById('generalCount').textContent = filtered.length ? `Mostrando ${start+1}–${Math.min(start+GENERAL_PAGE_SIZE,filtered.length)} de ${filtered.length} resultados · ${generalRows.length} registros en total` : `0 resultados · ${generalRows.length} registros en total`;
+    document.getElementById('generalPrev').disabled = generalPage <= 1;
+    document.getElementById('generalNext').disabled = generalPage >= pages;
+  }
+  function editGeneralRow(id) {
+    if (!isAdmin) return;
+    generalEditingId = id;
+    renderGeneralDirectory();
+  }
+  function cancelGeneralEdit() {
+    generalEditingId = null;
+    renderGeneralDirectory();
+  }
+  async function saveGeneralRow(id) {
+    if (!isAdmin) { alert('Necesitas iniciar sesión como administradora.'); return; }
+    const nombre = document.getElementById('generalEditName').value.trim();
+    const telefono = document.getElementById('generalEditPhone').value.trim();
+    const categoria = document.getElementById('generalEditCategory').value.trim();
+    if (!nombre || !categoria) { alert('El nombre y la categoría son obligatorios.'); return; }
+    const { error } = await db.from('directorio_general').update({ nombre, telefono: telefono || null, categoria }).eq('id', id);
+    if (error) { console.error(error); alert('No se pudo guardar: ' + error.message); return; }
+    const row = generalRows.find(r => String(r.id) === String(id));
+    if (row) { row.nombre = nombre; row.telefono = telefono || null; row.categoria = categoria; }
+    generalEditingId = null;
+    const categories = [...new Set(generalRows.map(r => String(r.categoria || '').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+    const select = document.getElementById('generalCategory');
+    const selected = select.value;
+    select.innerHTML = '<option value="">Todas las categorías</option>' + categories.map(c => `<option value="${safeText(c)}">${safeText(c)}</option>`).join('');
+    if (categories.includes(selected)) select.value = selected;
+    renderGeneralDirectory();
+    alert('Registro actualizado correctamente.');
+  }
+  window.editGeneralRow = editGeneralRow;
+  window.cancelGeneralEdit = cancelGeneralEdit;
+  window.saveGeneralRow = saveGeneralRow;
+
+  function changeGeneralPage(delta) {
+    generalPage = Math.max(1, generalPage + delta);
+    renderGeneralDirectory();
+  }
+  window.showDirectoryMode = showDirectoryMode;
+  window.renderGeneralDirectory = renderGeneralDirectory;
+  window.changeGeneralPage = changeGeneralPage;
 
   document.addEventListener('DOMContentLoaded', async () => {
     if (SUPABASE_ANON_KEY === 'PEGA_AQUI_TU_CLAVE_PUBLISHABLE_DE_SUPABASE') {
