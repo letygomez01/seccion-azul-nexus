@@ -51,6 +51,9 @@
     header h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
     header p { font-size: 0.9rem; color: #dbeafe; }
     .header-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .language-switch { display:flex; align-items:center; gap:.25rem; padding:.22rem; border:1px solid rgba(255,255,255,.38); border-radius:.6rem; background:rgba(255,255,255,.12); }
+    .language-switch button { border:0; border-radius:.4rem; padding:.42rem .62rem; background:transparent; color:#fff; font-weight:800; font-size:.76rem; cursor:pointer; }
+    .language-switch button.active { background:#fff; color:var(--navy); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -362,6 +365,10 @@
       <p>Directorio Comercial, Servicios Profesionales y Mapa Digital Interactivo</p>
     </div>
     <div class="header-actions">
+      <div class="language-switch" aria-label="Language selector">
+        <button type="button" id="langEsBtn" class="active" onclick="setLanguage('es')" aria-pressed="true">ESPAÑOL</button>
+        <button type="button" id="langEnBtn" onclick="setLanguage('en')" aria-pressed="false">ENGLISH</button>
+      </div>
       <div class="top-directory-switch">
         <button class="btn btn-primary active" id="sectionAzulTab" onclick="showDirectoryMode('azul')">Sección Azul</button>
         <button class="btn btn-primary" id="generalDirectoryTab" onclick="showDirectoryMode('general')">Directorio General</button>
@@ -416,6 +423,15 @@
 <button class="pill" data-cat="Conectividad y Seguridad" onclick="setCategory('Conectividad y Seguridad', this)">Conectividad y Seguridad</button>
 <button class="pill" data-cat="Trámites y Gestoría" onclick="setCategory('Trámites y Gestoría', this)">Trámites y Gestoría</button>
 <button class="pill" data-cat="Oficina NEXUS" onclick="setCategory('Oficina NEXUS', this)">Oficina NEXUS</button>
+<button class="pill" data-cat="Iglesias y Centros Religiosos" onclick="setCategory('Iglesias y Centros Religiosos', this)">Iglesias y Centros Religiosos</button>
+<button class="pill" data-cat="Supermercados y Abarrotes" onclick="setCategory('Supermercados y Abarrotes', this)">Supermercados y Abarrotes</button>
+<button class="pill" data-cat="Deportes y Recreación" onclick="setCategory('Deportes y Recreación', this)">Deportes y Recreación</button>
+<button class="pill" data-cat="Educación" onclick="setCategory('Educación', this)">Educación</button>
+<button class="pill" data-cat="Automotriz" onclick="setCategory('Automotriz', this)">Automotriz</button>
+<button class="pill" data-cat="Mascotas y Veterinarias" onclick="setCategory('Mascotas y Veterinarias', this)">Mascotas y Veterinarias</button>
+<button class="pill" data-cat="Papelerías e Impresión" onclick="setCategory('Papelerías e Impresión', this)">Papelerías e Impresión</button>
+<button class="pill" data-cat="Servicios Funerarios" onclick="setCategory('Servicios Funerarios', this)">Servicios Funerarios</button>
+<button class="pill" data-cat="Lavanderías y Tintorerías" onclick="setCategory('Lavanderías y Tintorerías', this)">Lavanderías y Tintorerías</button>
   </div>
 </section>
 
@@ -537,6 +553,15 @@
 <option value="Conectividad y Seguridad">Conectividad y Seguridad</option>
 <option value="Trámites y Gestoría">Trámites y Gestoría</option>
 <option value="Oficina NEXUS">Oficina NEXUS</option>
+<option value="Iglesias y Centros Religiosos">Iglesias y Centros Religiosos</option>
+<option value="Supermercados y Abarrotes">Supermercados y Abarrotes</option>
+<option value="Deportes y Recreación">Deportes y Recreación</option>
+<option value="Educación">Educación</option>
+<option value="Automotriz">Automotriz</option>
+<option value="Mascotas y Veterinarias">Mascotas y Veterinarias</option>
+<option value="Papelerías e Impresión">Papelerías e Impresión</option>
+<option value="Servicios Funerarios">Servicios Funerarios</option>
+<option value="Lavanderías y Tintorerías">Lavanderías y Tintorerías</option>
         </select>
       </div>
       <div class="form-group">
@@ -1112,6 +1137,232 @@ async function uploadBusinessImage(file, folder) {
     db.auth.onAuthStateChange(() => { setTimeout(refreshAdminStatus,0); });
   });
 </script>
+
+<script>
+(function(){
+  const translations = {
+    'Seccion Azul • Directorio Oficial':'Sección Azul • Official Directory',
+    'Directorio Comercial, Servicios Profesionales y Mapa Digital Interactivo':'Business Directory, Professional Services & Interactive Digital Map',
+    'Sección Azul':'Blue Section',
+    'Directorio General':'General Directory',
+    'Acceso administrador':'Admin Login',
+    '+ Agregar negocio':'+ Add Business',
+    'Administrar destacados':'Manage Featured',
+    'Cerrar sesión':'Log Out',
+    'Anúnciate por WhatsApp':'Advertise with Us on WhatsApp',
+    'Directorio General de Loreto':'Loreto General Directory',
+    'Consulta y encuentra negocios y servicios por nombre, teléfono o categoría.':'Find businesses and services by name, phone number, or category.',
+    'Buscar negocio, teléfono o servicio...':'Search business, phone number, or service...',
+    'Todas las categorías':'All Categories',
+    'Nombre del negocio':'Business Name',
+    'Teléfono':'Phone Number',
+    'Categoría':'Category',
+    'Administrar':'Manage',
+    'Cargando directorio...':'Loading directory...',
+    'Cargando registros...':'Loading records...',
+    'Anterior':'Previous',
+    'Siguiente':'Next',
+    'Buscar negocio, servicio, colonia o palabra clave en Loreto...':'Search businesses, services, neighborhoods, or keywords in Loreto...',
+    'Categorías':'Categories',
+    'Gobierno':'Government & Public Offices',
+    'Bancos y Servicios Financieros':'Banks & Financial Services',
+    'Gasolineras':'Gas Stations',
+    'Restaurantes y Alimentos':'Restaurants & Dining',
+    'Vida Social y Entretenimiento':'Entertainment & Nightlife',
+    'Hospedaje':'Hotels & Lodging',
+    'Turismo y Excursiones':'Tours & Local Experiences',
+    'Músicos, Artistas y Entretenimiento':'Musicians, Artists & Performers',
+    'Comercios y Tiendas':'Shopping & Retail',
+    'Salud y Servicios Profesionales':'Healthcare & Professional Services',
+    'Belleza y Bienestar':'Beauty & Wellness',
+    'Construcción y Mantenimiento':'Home Improvement & Maintenance',
+    'Transporte':'Transportation Services',
+    'Conectividad y Seguridad':'Internet, Telecom & Security',
+    'Trámites y Gestoría':'Permits & Administrative Services',
+    'Oficina NEXUS':'NEXUS Office',
+    'Iglesias y Centros Religiosos':'Churches & Places of Worship',
+    'Supermercados y Abarrotes':'Grocery Stores & Supermarkets',
+    'Deportes y Recreación':'Sports & Recreation',
+    'Educación':'Schools & Education',
+    'Automotriz':'Auto Services & Repair',
+    'Mascotas y Veterinarias':'Pet Services & Veterinarians',
+    'Papelerías e Impresión':'Office Supplies & Printing',
+    'Servicios Funerarios':'Funeral Homes & Services',
+    'Lavanderías y Tintorerías':'Laundry & Dry Cleaning',
+    'Negocios y Servicios Activos':'Listed Businesses & Services',
+    'resultados':'results',
+    'Tip operativo:':'Quick tip:',
+    'Directorio comercial y mapa interactivo de Loreto, Baja California Sur.':'Explore local businesses and services with an interactive map of Loreto, Baja California Sur.',
+    'Destacados de la Semana':'Featured This Week',
+    'Conoce los negocios y servicios que tenemos para ti en Loreto':'Discover local businesses and services in Loreto',
+    'Próximamente: conoce aquí los negocios destacados de la semana.':'Coming soon: discover this week’s featured businesses here.',
+    'Espacios Publicitarios en la Seccion Azul NEXUS':'Advertising Opportunities in NEXUS Blue Section',
+    'Posiciona tu negocio frente a residentes, inversionistas y visitantes en Loreto y Baja California Sur':'Get your business in front of local residents and visitors to Loreto and Baja California Sur',
+    'Plan Inicial':'Starter Plan',
+    'Pin Básico en Directorio':'Basic Map Listing',
+    'Ubicación exacta en el Mapa Digital de Loreto':'Exact location on the Loreto Digital Map',
+    'Ficha comercial en la Seccion Azul por categoría':'Business listing in the Blue Section by category',
+    'Dirección, horario y botón directo a llamada':'Address, hours, and direct call button',
+    'Solicitar Cotización':'Request Pricing',
+    'Más Solicitado':'Most Popular',
+    'Pin Destacado + Flyer Promocional':'Featured Map Listing + Promotional Flyer',
+    'Posicionamiento prioritario en su categoría':'Priority placement in your category',
+    'Diseño de flyer publicitario profesional incluido':'Professional ad flyer design included',
+    'Botón directo a WhatsApp y ruta en Google Maps':'One-tap WhatsApp contact and Google Maps directions',
+    'Difusión mensual en redes de NEXUS SOLUCIONES':'Monthly promotion on NEXUS SOLUCIONES social media channels',
+    'Contratar por WhatsApp':'Get Started on WhatsApp',
+    'Empresarial':'Business',
+    'Paquete Web + Mapa + Redes':'Website, Map & Social Media Package',
+    'Todo lo incluido en Pin Destacado':'Everything included in the Featured Pin plan',
+    'Landing page o presencia web vinculada a nexussoluciones.mx':'A landing page or website linked to nexussoluciones.mx',
+    'Campaña visual y video corto promocional':'Visual campaign and short promotional video',
+    'Acceso privado · Seccion Azul':'Admin Access · Sección Azul',
+    'Correo de administradora':'Admin Email',
+    'Contraseña':'Password',
+    'Cancelar':'Cancel',
+    'Guardar en Mapa':'Save to Map',
+    'Guardar':'Save',
+    'Editar':'Edit',
+    'Eliminar':'Delete',
+    'Cómo llegar':'Get Directions',
+    'Sitio web':'Website',
+    'Contactar por WhatsApp':'Message on WhatsApp',
+    'Verificando acceso…':'Verifying access…',
+    'No se pudo iniciar sesión. Verifica tu correo y contraseña.':'Could not sign in. Check your email and password.',
+    'Esta cuenta no está autorizada como administradora de Seccion Azul.':'This account is not authorized to manage Sección Azul.',
+    'Actualizar negocio':'Update Business',
+    'Debes iniciar sesión como administradora.':'Please sign in with an administrator account.',
+    'Necesitas iniciar sesión como administradora.':'Please sign in with an administrator account.',
+    'El nombre y la categoría son obligatorios.':'Name and category are required.',
+    'No se pudo guardar: ':'Unable to save: ',
+    'Registro actualizado correctamente.':'Record updated successfully.',
+    'No se encontraron negocios.':'No businesses found.',
+    'Aún no hay negocios publicados en esta categoría.':'There are no businesses published in this category yet.',
+    'No se pudo cargar el directorio. Revisa los permisos de lectura de la tabla en Supabase (RLS).':'We couldn’t load the directory. Check the Supabase table’s read permissions (RLS).',
+    'Error al cargar registros':'Error loading records',
+    'Fotografía':'Photo',
+    'Coordenadas seleccionadas:':'Selected coordinates:',
+    'Nombre del negocio':'Business Name',
+    'Farmacia':'Pharmacy',
+    'Iglesia':'Church',
+    'Supermercado':'Grocery Store',
+    'Tienda de abarrotes':'Grocery Store',
+    'Unidad deportiva':'Sports Complex',
+    'Cancha':'Sports Court',
+    'Gimnasio':'Gym',
+    'Escuela':'School',
+    'Taller mecánico':'Auto Repair Shop',
+    'Veterinaria':'Veterinary Clinic',
+    'Papelería':'Office Supply Store',
+    'Lavandería':'Laundry Service',
+    'Tintorería':'Dry Cleaner',
+    'Funeraria':'Funeral Home',
+    'Restaurante':'Restaurant',
+    'Hotel':'Hotel',
+    'Cafetería':'Coffee Shop',
+    'Panadería':'Bakery',
+    'Taxi':'Taxi Service',
+    'Renta de autos':'Car Rental',
+    'Llamar':'Call',
+    'Teléfono':'Phone Number',
+    'Dirección':'Address',
+    'Horario':'Hours',
+    'Descripción':'Description',
+    'Guardar cambios':'Save Changes',
+    'Cancelar edición':'Cancel Editing',
+    'Editar teléfono':'Edit Phone Number',
+    'No disponible':'Not Available',
+    'Próximamente':'Coming Soon',
+    'Registrar Cliente en Seccion Azul':'Add a Business to Sección Azul',
+    'Nombre del Negocio o Servicio':'Business or Service Name',
+    'Categoría (Seccion Azul)':'Category (Sección Azul)',
+    'Descripción / Promoción':'Description / Promotion',
+    'Dirección en Loreto, B.C.S.':'Address in Loreto, B.C.S.',
+    'WhatsApp (10 dígitos)':'WhatsApp Number (10 digits)',
+    'Horario (opcional)':'Business Hours (optional)',
+    'Sitio web (opcional)':'Website (optional)',
+    'Facebook (opcional)':'Facebook (optional)',
+    'Instagram (opcional)':'Instagram (optional)',
+    'Logotipo del negocio':'Business Logo',
+    'Fotografías del negocio (máximo 5)':'Business Photos (up to 5)',
+    'Latitud':'Latitude',
+    'Longitud':'Longitude',
+    'Administrar Destacados de la Semana':'Manage Featured Businesses',
+    'Administra los tres espacios. Sube videos MP4 o WebM de hasta 100 MB.':'Manage the three featured spots. Upload MP4 or WebM videos up to 100 MB.',
+    'Loreto, B.C.S.':'Loreto, B.C.S.',
+    'Seccion Azul • Directorio Oficial':'Sección Azul • Official Directory',
+    'Espacios Publicitarios en la Seccion Azul NEXUS':'Advertising Opportunities in NEXUS Sección Azul',
+    'Ficha comercial en la Seccion Azul por categoría':'Business listing in Sección Azul, organized by category',
+    'Acceso privado · Seccion Azul':'Admin Access · Sección Azul',
+    'Categoría (Sección Azul)':'Category (Sección Azul)',
+    'Sección Azul • Directorio Oficial':'Sección Azul • Official Directory',
+    'Puedes subir máximo 5 fotografías.':'You can upload up to 5 photos.',
+    'No se pudo guardar el negocio: ':'Unable to save the business: ',
+    '¿Eliminar este negocio del directorio?':'Remove this business from the directory?',
+    'No se pudo eliminar: ':'Unable to delete: ',
+    'No tienes permisos para administrar destacados.':'You don’t have permission to manage featured businesses.',
+    'Escribe el nombre del negocio.':'Enter the business name.',
+    'Selecciona un video para este espacio.':'Select a video for this spot.',
+    'El video debe estar en formato MP4 o WebM.':'The video must be an MP4 or WebM file.',
+    'El video supera el límite de 100 MB.':'The video exceeds the 100 MB size limit.',
+    'El espacio ':'Spot ',
+    ' se guardó correctamente.':' was saved successfully.',
+    'No se pudo guardar el destacado: ':'Unable to save the featured business: ',
+    '¿Quitar el destacado del espacio ':'Remove the featured business from spot ',
+    'No se pudo quitar: ':'Unable to remove: ',
+    'El nombre y la categoría son obligatorios.':'Business name and category are required.',
+    'Registro actualizado correctamente.':'Changes saved successfully.',
+    'Error al cargar registros':'Error loading directory entries',
+    'Mostrando':'Showing',
+    '0 resultados':'0 results'
+  };
+  const reverse = Object.fromEntries(Object.entries(translations).map(([es,en])=>[en,es]));
+  let currentLanguage = 'es';
+  function translateText(value, lang){
+    const trimmed=value.trim();
+    if(!trimmed) return value;
+    let translated = lang==='en' ? (translations[trimmed] || trimmed) : (reverse[trimmed] || trimmed);
+    if(lang==='en') {
+      translated = translated.replace(/^Mostrando (\d+)–(\d+) de (\d+) resultados · (\d+) registros en total$/, 'Showing $1–$2 of $3 results · $4 total records');
+      translated = translated.replace(/^0 resultados · (\d+) registros en total$/, '0 results · $1 total records');
+      translated = translated.replace(/^Coordenadas seleccionadas:/, 'Selected coordinates:');
+    } else {
+      translated = translated.replace(/^Showing (\d+)–(\d+) of (\d+) results · (\d+) total records$/, 'Mostrando $1–$2 de $3 resultados · $4 registros en total');
+      translated = translated.replace(/^0 results · (\d+) total records$/, '0 resultados · $1 registros en total');
+    }
+    return value.replace(trimmed, translated);
+  }
+  function translateNode(root){
+    const walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT,{acceptNode(node){const tag=node.parentElement?.tagName;return tag==='SCRIPT'||tag==='STYLE'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+    const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n=>{n.nodeValue=translateText(n.nodeValue,currentLanguage);});
+    if(root.nodeType===1){
+      ['placeholder','title','aria-label'].forEach(attr=>{if(root.hasAttribute(attr)) root.setAttribute(attr,translateText(root.getAttribute(attr),currentLanguage));});
+      root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(el=>['placeholder','title','aria-label'].forEach(attr=>{if(el.hasAttribute(attr)) el.setAttribute(attr,translateText(el.getAttribute(attr),currentLanguage));}));
+    }
+  }
+  window.setLanguage=function(lang){
+    currentLanguage=lang==='en'?'en':'es';
+    document.documentElement.lang=currentLanguage;
+    document.title = currentLanguage === 'en'
+      ? 'NEXUS SOLUCIONES | Sección Azul - Business Directory & Digital Map | Loreto, B.C.S.'
+      : 'NEXUS SOLUCIONES | Sección Azul - Directorio y Mapa Digital Loreto, B.C.S.';
+    translateNode(document.body);
+    document.getElementById('langEsBtn').classList.toggle('active',currentLanguage==='es');
+    document.getElementById('langEnBtn').classList.toggle('active',currentLanguage==='en');
+    document.getElementById('langEsBtn').setAttribute('aria-pressed',String(currentLanguage==='es'));
+    document.getElementById('langEnBtn').setAttribute('aria-pressed',String(currentLanguage==='en'));
+  };
+  const observer=new MutationObserver(mutations=>{
+    if(currentLanguage==='es') return;
+    mutations.forEach(m=>m.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3) translateNode(node.nodeType===1?node:node.parentElement);}));
+  });
+  document.addEventListener('DOMContentLoaded',()=>{
+    observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+})();
+</script>
+
 </body>
 </html>
 <!-- Seccion Azul Nexus -->
