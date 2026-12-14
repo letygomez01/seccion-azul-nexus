@@ -924,7 +924,9 @@ async function uploadBusinessImage(file, folder) {
       const whatsapp = featuredWhatsapp(item.whatsapp);
       const facebook = /^https?:\/\//i.test(item.facebook || '') ? item.facebook : '';
       return `<article class="featured-card">
-        <div class="featured-video-wrap"><video controls playsinline preload="metadata" src="${safeText(item.video_url)}"></video></div>
+<div class="featured-video-wrap">
+  <video autoplay muted loop playsinline controls preload="auto" src="${safeText(item.video_url)}"></video>
+</div>
         <div class="featured-copy"><h3>${safeText(item.nombre)}</h3>
           ${item.descripcion ? `<p>${safeText(item.descripcion)}</p>` : ''}
           <div class="featured-links">
