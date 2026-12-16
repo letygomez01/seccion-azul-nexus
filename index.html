@@ -8,11 +8,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0a2540;
-      --cobalt: #1d4ed8;
-      --blue-bright: #2563eb;
-      --sky: #eff6ff;
-      --sky-border: #bfdbfe;
+      --navy: #080B2E;
+      --purple: #7B2FE8;
+      --violet: #B026FF;
+      --gold: #D8A62A;
+      --cobalt: #7B2FE8;
+      --blue-bright: #A42BFA;
+      --sky: #F4ECFF;
+      --sky-border: #D9BDF7;
       --text-main: #0f172a;
       --text-muted: #475569;
       --white: #ffffff;
@@ -22,7 +25,8 @@
     body { background: #f8fafc; color: var(--text-main); line-height: 1.5; }
 
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--cobalt) 100%);
+      background: linear-gradient(120deg, #080B2E 0%, #24105A 58%, #7026C9 100%);
+      border-bottom: 3px solid var(--gold);
       color: var(--white);
       padding: 1.25rem 1.5rem;
       box-shadow: 0 4px 12px rgba(10, 37, 64, 0.15);
@@ -39,7 +43,7 @@
     .brand-badge {
       display: inline-block;
       background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
+      border: 1px solid rgba(216,166,42,0.7);
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -71,7 +75,7 @@
     .btn-primary:hover { background: #e0f2fe; }
     .btn-wa { background: var(--whatsapp); color: var(--white); }
     .btn-wa:hover { background: #15803d; }
-    .btn-cobalt { background: var(--cobalt); color: var(--white); }
+    .btn-cobalt { background: linear-gradient(110deg, var(--purple), var(--violet)); color: var(--white); box-shadow: 0 2px 8px rgba(123,47,232,.18); }
     .btn-cobalt:hover { background: #1e40af; }
 
     .controls-bar {
@@ -112,7 +116,7 @@
       transition: all 0.15s;
     }
     .pill.active, .pill:hover {
-      background: var(--cobalt);
+      background: linear-gradient(110deg, var(--purple), var(--violet));
       color: var(--white);
       border-color: var(--cobalt);
     }
@@ -152,7 +156,7 @@
     }
     .biz-card {
       border: 1px solid #e2e8f0;
-      border-left: 4px solid var(--cobalt);
+      border-left: 4px solid var(--purple);
       border-radius: 0.65rem;
       padding: 0.9rem;
       margin-bottom: 0.75rem;
@@ -164,7 +168,7 @@
       background: var(--sky);
       border-color: var(--blue-bright);
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.1);
+      box-shadow: 0 4px 14px rgba(123, 47, 232, 0.14);
     }
     .biz-cat {
       font-size: 0.72rem;
@@ -192,7 +196,7 @@
       color: var(--navy);
       font-size: 0.8rem;
       padding: 0.55rem 1rem;
-      border-top: 1px solid var(--sky-border);
+      border-top: 1px solid var(--sky-border); border-bottom: 2px solid var(--gold);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -209,6 +213,7 @@
       margin-bottom: 1.5rem;
     }
     .section-title-box h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    .section-title-box h2::after { content:""; display:block; width:72px; height:3px; margin:.45rem auto 0; border-radius:9px; background:var(--gold); }
     .section-title-box p { color: var(--text-muted); font-size: 0.95rem; }
     .packages-grid {
       display: grid;
@@ -225,9 +230,9 @@
       justify-content: space-between;
     }
     .pkg-card.featured {
-      border: 2px solid var(--cobalt);
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 35%);
-      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.12);
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #F4ECFF 0%, #ffffff 48%);
+      box-shadow: 0 10px 24px rgba(123, 47, 232, 0.12);
     }
     .pkg-badge {
       display: inline-block;
@@ -309,6 +314,7 @@
     .featured-section { max-width:1280px; margin:2.5rem auto; padding:0 1.5rem; }
     .featured-heading { text-align:center; margin-bottom:1.25rem; }
     .featured-heading h2 { color:var(--navy); font-size:clamp(1.5rem,3vw,2rem); margin:0 0 .35rem; }
+    .featured-heading h2::after { content:""; display:block; width:72px; height:3px; margin:.45rem auto 0; border-radius:9px; background:var(--gold); }
     .featured-heading p { color:#64748b; margin:0; }
     .featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; }
     .featured-card { overflow:hidden; background:#fff; border:1px solid #e2e8f0; border-radius:1rem; box-shadow:0 8px 24px rgba(15,23,42,.08); }
@@ -319,7 +325,7 @@
     .featured-copy p { color:#475569; margin:0 0 .85rem; font-size:.9rem; white-space:pre-wrap; }
     .featured-links { display:flex; flex-wrap:wrap; gap:.5rem; }
     .featured-links a { text-decoration:none; font-size:.82rem; font-weight:700; border-radius:.5rem; padding:.5rem .7rem; background:#e8f5ee; color:#166534; }
-    .featured-links a.facebook-link { background:#eaf1ff; color:#1d4ed8; }
+    .featured-links a.facebook-link { background:#F1E6FF; color:#7026C9; }
     .featured-empty { grid-column:1/-1; text-align:center; padding:1.5rem; color:#64748b; border:1px dashed #cbd5e1; border-radius:.8rem; }
     .featured-admin-slot { border:1px solid #dbe3ee; border-radius:.8rem; padding:1rem; margin:.85rem 0; background:#f8fafc; }
     .featured-admin-slot h4 { color:var(--navy); margin:0 0 .75rem; }
@@ -341,17 +347,32 @@
     .general-filters input,.general-filters select { width:100%; padding:.8rem .9rem; border:1px solid #cbd5e1; border-radius:.65rem; font:inherit; background:white; }
     .general-table-wrap { overflow-x:auto; background:#fff; border:1px solid #dbe3ee; border-radius:.9rem; }
     .general-table { width:100%; border-collapse:collapse; min-width:560px; }
-    .general-table th { background:#0a2540; color:#fff; text-align:left; padding:.85rem; font-size:.85rem; }
+    .general-table th { background:#080B2E; color:#fff; border-bottom:2px solid #D8A62A; text-align:left; padding:.85rem; font-size:.85rem; }
     .general-table td { padding:.75rem .85rem; border-bottom:1px solid #e2e8f0; font-size:.9rem; }
     .general-table tr:last-child td { border-bottom:0; }
     .general-table tbody tr:hover { background:#f1f7ff; }
-    .general-table a { color:#1d4ed8; font-weight:700; text-decoration:none; white-space:nowrap; }
+    .general-table a { color:#7B2FE8; font-weight:700; text-decoration:none; white-space:nowrap; }
     .general-table a:hover { text-decoration:underline; }
     .general-pagination { display:flex; justify-content:space-between; align-items:center; gap:.7rem; flex-wrap:wrap; padding:1rem 0; color:#475569; font-size:.9rem; }
     .general-pagination .page-actions { display:flex; gap:.45rem; }
-    .general-pagination button { border:0; border-radius:.55rem; padding:.55rem .85rem; background:#1d4ed8; color:white; font-weight:700; cursor:pointer; }
+    .general-pagination button { border:0; border-radius:.55rem; padding:.55rem .85rem; background:#7B2FE8; color:white; font-weight:700; cursor:pointer; }
     .general-pagination button:disabled { opacity:.4; cursor:not-allowed; }
     @media(max-width:600px) { .general-filters { grid-template-columns:1fr; } .top-directory-switch { width:100%; } }
+
+
+    /* Establecimientos públicos de OpenStreetMap: prospectos visibles para NEXUS */
+    .nexus-osm-marker { display:flex; flex-direction:column; align-items:center; cursor:pointer; transform:translateY(-4px); }
+    .nexus-osm-pin { width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:#f07835; border:2px solid #fff; box-shadow:0 2px 7px rgba(15,23,42,.35); display:flex; align-items:center; justify-content:center; }
+    .nexus-osm-pin span { transform:rotate(45deg); color:#fff; font-size:14px; line-height:1; font-weight:800; }
+    .nexus-osm-label { margin-top:4px; max-width:150px; padding:2px 5px; border-radius:4px; background:rgba(255,255,255,.94); color:#b94b12; border:1px solid rgba(240,120,53,.35); box-shadow:0 1px 4px rgba(15,23,42,.18); font-size:10px; line-height:1.2; font-weight:800; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .nexus-osm-popup { min-width:190px; max-width:240px; font-family:Inter,sans-serif; color:#0f172a; }
+    .nexus-osm-popup strong { display:block; color:#a84310; font-size:14px; margin-bottom:4px; }
+    .nexus-osm-popup p { margin:4px 0; font-size:12px; }
+    .nexus-osm-popup small { color:#64748b; font-size:10px; }
+    .nexus-osm-popup a { color:#1d4ed8; font-weight:700; text-decoration:none; }
+    .nexus-osm-popup .nexus-osm-actions { display:flex; flex-direction:column; gap:5px; margin-top:9px; padding-top:7px; border-top:1px solid #e2e8f0; font-size:11px; }
+    .nexus-osm-popup .nexus-osm-actions span { color:#a84310; font-weight:700; }
+    .nexus-osm-popup .nexus-osm-missing { background:#fff7ed; border-left:3px solid #f07835; padding:6px 8px; margin-top:8px; font-size:11px; }
 
   </style>
 </head>
@@ -406,32 +427,15 @@
     <input type="text" id="searchInput" class="search-input" placeholder="Buscar negocio, servicio, colonia o palabra clave en Loreto..." oninput="renderAll()" />
   </div>
   <div class="filter-pills" id="filterPills">
-   <button class="pill active" data-cat="Todos" onclick="setCategory('Todos', this)">Categorías</button>
-<button class="pill" data-cat="Gobierno" onclick="setCategory('Gobierno', this)">Gobierno</button>
-<button class="pill" data-cat="Bancos y Servicios Financieros" onclick="setCategory('Bancos y Servicios Financieros', this)">Bancos y Servicios Financieros</button>
-<button class="pill" data-cat="Gasolineras" onclick="setCategory('Gasolineras', this)">Gasolineras</button>
-<button class="pill" data-cat="Restaurantes y Alimentos" onclick="setCategory('Restaurantes y Alimentos', this)">Restaurantes y Alimentos</button>
-<button class="pill" data-cat="Vida Social y Entretenimiento" onclick="setCategory('Vida Social y Entretenimiento', this)">Vida Social y Entretenimiento</button>
-<button class="pill" data-cat="Hospedaje" onclick="setCategory('Hospedaje', this)">Hospedaje</button>
-<button class="pill" data-cat="Turismo y Excursiones" onclick="setCategory('Turismo y Excursiones', this)">Turismo y Excursiones</button>
-<button class="pill" data-cat="Músicos, Artistas y Entretenimiento" onclick="setCategory('Músicos, Artistas y Entretenimiento', this)">Músicos, Artistas y Entretenimiento</button>
-<button class="pill" data-cat="Comercios y Tiendas" onclick="setCategory('Comercios y Tiendas', this)">Comercios y Tiendas</button>
-<button class="pill" data-cat="Salud y Servicios Profesionales" onclick="setCategory('Salud y Servicios Profesionales', this)">Salud y Servicios Profesionales</button>
-<button class="pill" data-cat="Belleza y Bienestar" onclick="setCategory('Belleza y Bienestar', this)">Belleza y Bienestar</button>
-<button class="pill" data-cat="Construcción y Mantenimiento" onclick="setCategory('Construcción y Mantenimiento', this)">Construcción y Mantenimiento</button>
-<button class="pill" data-cat="Transporte" onclick="setCategory('Transporte', this)">Transporte</button>
-<button class="pill" data-cat="Conectividad y Seguridad" onclick="setCategory('Conectividad y Seguridad', this)">Conectividad y Seguridad</button>
-<button class="pill" data-cat="Trámites y Gestoría" onclick="setCategory('Trámites y Gestoría', this)">Trámites y Gestoría</button>
-<button class="pill" data-cat="Oficina NEXUS" onclick="setCategory('Oficina NEXUS', this)">Oficina NEXUS</button>
-<button class="pill" data-cat="Iglesias y Centros Religiosos" onclick="setCategory('Iglesias y Centros Religiosos', this)">Iglesias y Centros Religiosos</button>
-<button class="pill" data-cat="Supermercados y Abarrotes" onclick="setCategory('Supermercados y Abarrotes', this)">Supermercados y Abarrotes</button>
-<button class="pill" data-cat="Deportes y Recreación" onclick="setCategory('Deportes y Recreación', this)">Deportes y Recreación</button>
-<button class="pill" data-cat="Educación" onclick="setCategory('Educación', this)">Educación</button>
-<button class="pill" data-cat="Automotriz" onclick="setCategory('Automotriz', this)">Automotriz</button>
-<button class="pill" data-cat="Mascotas y Veterinarias" onclick="setCategory('Mascotas y Veterinarias', this)">Mascotas y Veterinarias</button>
-<button class="pill" data-cat="Papelerías e Impresión" onclick="setCategory('Papelerías e Impresión', this)">Papelerías e Impresión</button>
-<button class="pill" data-cat="Servicios Funerarios" onclick="setCategory('Servicios Funerarios', this)">Servicios Funerarios</button>
-<button class="pill" data-cat="Lavanderías y Tintorerías" onclick="setCategory('Lavanderías y Tintorerías', this)">Lavanderías y Tintorerías</button>
+    <button class="pill active" data-cat="Todos" onclick="setCategory('Todos', this)">Ver todos</button>
+    <button class="pill" data-cat="Sabores de Loreto" onclick="setCategory('Sabores de Loreto', this)">Sabores de Loreto</button>
+    <button class="pill" data-cat="Turismo y Experiencias" onclick="setCategory('Turismo y Experiencias', this)">Turismo y Experiencias</button>
+    <button class="pill" data-cat="Compras y Comercios" onclick="setCategory('Compras y Comercios', this)">Compras y Comercios</button>
+    <button class="pill" data-cat="Salud y Bienestar" onclick="setCategory('Salud y Bienestar', this)">Salud y Bienestar</button>
+    <button class="pill" data-cat="Profesionales y Negocios" onclick="setCategory('Profesionales y Negocios', this)">Profesionales y Negocios</button>
+    <button class="pill" data-cat="Servicios y Soluciones" onclick="setCategory('Servicios y Soluciones', this)">Servicios y Soluciones</button>
+    <button class="pill" data-cat="Entretenimiento y Cultura" onclick="setCategory('Entretenimiento y Cultura', this)">Entretenimiento y Cultura</button>
+    <button class="pill" data-cat="Servicios Públicos" onclick="setCategory('Servicios Públicos', this)">Servicios Públicos</button>
   </div>
 </section>
 
@@ -537,31 +541,14 @@
       <div class="form-group">
         <label>Categoría (Seccion Azul)</label>
         <select id="cCat">
-         <option value="Gobierno">Gobierno</option>
-<option value="Bancos y Servicios Financieros">Bancos y Servicios Financieros</option>
-<option value="Gasolineras">Gasolineras</option>
-<option value="Restaurantes y Alimentos">Restaurantes y Alimentos</option>
-          <option value="Vida Social y Entretenimiento">Vida Social y Entretenimiento</option>
-<option value="Hospedaje">Hospedaje</option>
-<option value="Turismo y Excursiones">Turismo y Excursiones</option>
-<option value="Músicos, Artistas y Entretenimiento">Músicos, Artistas y Entretenimiento</option>
-<option value="Comercios y Tiendas">Comercios y Tiendas</option>
-<option value="Salud y Servicios Profesionales">Salud y Servicios Profesionales</option>
-          <option value="Belleza y Bienestar">Belleza y Bienestar</option>
-<option value="Construcción y Mantenimiento">Construcción y Mantenimiento</option>
-<option value="Transporte">Transporte</option>
-<option value="Conectividad y Seguridad">Conectividad y Seguridad</option>
-<option value="Trámites y Gestoría">Trámites y Gestoría</option>
-<option value="Oficina NEXUS">Oficina NEXUS</option>
-<option value="Iglesias y Centros Religiosos">Iglesias y Centros Religiosos</option>
-<option value="Supermercados y Abarrotes">Supermercados y Abarrotes</option>
-<option value="Deportes y Recreación">Deportes y Recreación</option>
-<option value="Educación">Educación</option>
-<option value="Automotriz">Automotriz</option>
-<option value="Mascotas y Veterinarias">Mascotas y Veterinarias</option>
-<option value="Papelerías e Impresión">Papelerías e Impresión</option>
-<option value="Servicios Funerarios">Servicios Funerarios</option>
-<option value="Lavanderías y Tintorerías">Lavanderías y Tintorerías</option>
+          <option value="Sabores de Loreto">Sabores de Loreto</option>
+          <option value="Turismo y Experiencias">Turismo y Experiencias</option>
+          <option value="Compras y Comercios">Compras y Comercios</option>
+          <option value="Salud y Bienestar">Salud y Bienestar</option>
+          <option value="Profesionales y Negocios">Profesionales y Negocios</option>
+          <option value="Servicios y Soluciones">Servicios y Soluciones</option>
+          <option value="Entretenimiento y Cultura">Entretenimiento y Cultura</option>
+          <option value="Servicios Públicos">Servicios Públicos</option>
         </select>
       </div>
       <div class="form-group">
@@ -691,6 +678,7 @@ async function uploadBusinessImage(file, folder) {
   let currentUser = null;
   let editingId = null;
 
+  // Mapa base original de NEXUS. Se conserva OpenFreeMap; no requiere clave de Google.
   const map = new maplibregl.Map({
     container: 'map',
     style: 'https://tiles.openfreemap.org/styles/liberty',
@@ -699,7 +687,151 @@ async function uploadBusinessImage(file, folder) {
     attributionControl: true
   });
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
-  map.on('load', async function() { mapLoaded = true; await loadBusinesses(); });
+
+  // Establecimientos de OpenStreetMap: capa comercial naranja, independiente de Supabase.
+  // No utiliza Directorio General ni requiere una clave de Google Maps.
+  const osmPoiMarkers = new Map();
+  const osmPoiCache = new Map();
+  let osmPoiRequestRunning = false;
+  let osmPoiLastBounds = '';
+  let osmPoiRefreshTimer = null;
+  const overpassEndpoints = [
+    'https://overpass-api.de/api/interpreter',
+    'https://overpass.kumi.systems/api/interpreter'
+  ];
+
+  function osmPoiType(tags) {
+    const amenity = tags.amenity || '';
+    if (/restaurant|fast_food|food_court|bar|pub|biergarten/.test(amenity)) return ['Restaurante / alimentos', '🍴'];
+    if (/cafe|ice_cream/.test(amenity)) return ['Cafetería', '☕'];
+    if (tags.tourism && /hotel|motel|guest_house|hostel|apartment/.test(tags.tourism)) return ['Hospedaje', '🛏'];
+    if (tags.tourism) return ['Turismo y experiencias', '⚓'];
+    if (tags.shop) return ['Comercio', '🛍'];
+    if (amenity === 'pharmacy' || tags.healthcare === 'pharmacy') return ['Farmacia', '✚'];
+    if (amenity === 'bank' || amenity === 'atm') return ['Banco / cajero', '🏦'];
+    if (amenity === 'fuel') return ['Gasolinera', '⛽'];
+    if (tags.healthcare || /clinic|doctors|dentist|hospital/.test(amenity)) return ['Salud', '✚'];
+    if (tags.office) return ['Servicios profesionales', '▣'];
+    if (tags.craft) return ['Servicios y talleres', '🔧'];
+    if (tags.leisure) return ['Deportes y recreación', '⚽'];
+    return ['Establecimiento', '📍'];
+  }
+
+  function distanceMeters(lat1, lng1, lat2, lng2) {
+    const rad = n => n * Math.PI / 180;
+    const dLat = rad(lat2-lat1), dLng = rad(lng2-lng1);
+    const a = Math.sin(dLat/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)**2;
+    return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  function normalizePoiName(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function isCoveredByNexusPoi(poi) {
+    const poiName = normalizePoiName(poi.name);
+    return clients.some(c => {
+      if (!Number.isFinite(c.lat) || !Number.isFinite(c.lng)) return false;
+      const distance = distanceMeters(poi.lat, poi.lng, c.lat, c.lng);
+      // Evita ocultar negocios vecinos: distancia corta o nombre coincidente cercano.
+      return distance < 15 || (poiName && poiName === normalizePoiName(c.name) && distance < 120);
+    });
+  }
+
+  function osmElementPosition(el) {
+    if (Number.isFinite(el.lat) && Number.isFinite(el.lon)) return {lat:el.lat, lng:el.lon};
+    if (el.center && Number.isFinite(el.center.lat) && Number.isFinite(el.center.lon)) return {lat:el.center.lat, lng:el.center.lon};
+    return null;
+  }
+
+  function renderOsmPoi(poi) {
+    if (isCoveredByNexusPoi(poi)) {
+      const existing = osmPoiMarkers.get(poi.id);
+      if (existing) { existing.remove(); osmPoiMarkers.delete(poi.id); }
+      return;
+    }
+    if (osmPoiMarkers.has(poi.id)) return;
+    const [type, emoji] = osmPoiType(poi.tags);
+    const element = document.createElement('div');
+    element.className = 'nexus-osm-marker';
+    element.setAttribute('role','button');
+    element.setAttribute('aria-label', poi.name);
+    element.innerHTML = `<div class="nexus-osm-pin"><span>${emoji}</span></div><div class="nexus-osm-label">${safeText(poi.name)}</div>`;
+    // Los puntos naranjas muestran únicamente el nombre y el estado de información.
+    const en = typeof currentLanguage !== 'undefined' && currentLanguage === 'en';
+    const popup = new maplibregl.Popup({offset:24, closeButton:true}).setHTML(
+      `<div class="nexus-osm-popup"><strong>${safeText(poi.name)}</strong><p>${en ? 'No information' : 'Sin información'}</p></div>`
+    );
+    const marker = new maplibregl.Marker({element, anchor:'bottom'})
+      .setLngLat([poi.lng, poi.lat]).setPopup(popup).addTo(map);
+    osmPoiMarkers.set(poi.id, marker);
+  }
+
+  async function fetchOverpass(query) {
+    let lastError;
+    for (const endpoint of overpassEndpoints) {
+      try {
+        const response = await fetch(endpoint, {
+          method:'POST',
+          headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+          body:'data=' + encodeURIComponent(query)
+        });
+        if (!response.ok) throw new Error(`OpenStreetMap respondió ${response.status}`);
+        return await response.json();
+      } catch (error) { lastError = error; }
+    }
+    throw lastError || new Error('No fue posible consultar OpenStreetMap');
+  }
+
+  async function loadOpenStreetMapBusinesses() {
+    if (!mapLoaded || osmPoiRequestRunning || map.getZoom() < 12) return;
+    const bounds = map.getBounds();
+    const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()];
+    const boundsKey = bbox.map(n => n.toFixed(3)).join(',');
+    if (boundsKey === osmPoiLastBounds) return;
+    osmPoiRequestRunning = true;
+    const box = bbox.join(',');
+    const query = `[out:json][timeout:25];(nwr["name"]["amenity"~"restaurant|cafe|fast_food|food_court|bar|pub|ice_cream|pharmacy|bank|atm|fuel|clinic|doctors|dentist|hospital|car_rental|car_repair|marketplace|cinema|theatre|nightclub|veterinary|laundry|beauty_salon|hairdresser|bakery"](${box});nwr["name"]["shop"](${box});nwr["name"]["tourism"~"hotel|motel|guest_house|hostel|apartment|attraction|museum|information"](${box});nwr["name"]["office"](${box});nwr["name"]["healthcare"](${box});nwr["name"]["craft"](${box});nwr["name"]["leisure"~"fitness_centre|sports_centre|sports_hall"](${box}););out center tags;`;
+    try {
+      const data = await fetchOverpass(query);
+      osmPoiLastBounds = boundsKey;
+      (data.elements || []).forEach(el => {
+        const tags = el.tags || {};
+        const pos = osmElementPosition(el);
+        if (!pos || !tags.name) return;
+        const poi = {id:`${el.type}/${el.id}`, name:tags.name, tags, ...pos};
+        osmPoiCache.set(poi.id, poi);
+      });
+      // Mantiene en pantalla los puntos del área consultada y evita duplicar clientes NEXUS.
+      const visibleIds = new Set();
+      osmPoiCache.forEach(poi => {
+        if (bounds.contains([poi.lng, poi.lat])) {
+          visibleIds.add(poi.id);
+          renderOsmPoi(poi);
+        }
+      });
+      osmPoiMarkers.forEach((marker, id) => {
+        if (!visibleIds.has(id)) { marker.remove(); osmPoiMarkers.delete(id); }
+      });
+    } catch (error) {
+      console.warn('No se pudieron cargar los establecimientos de OpenStreetMap:', error);
+      // No interrumpe el mapa ni los marcadores propios de NEXUS.
+    } finally { osmPoiRequestRunning = false; }
+  }
+
+  function queueOpenStreetMapBusinesses() {
+    if (osmPoiRefreshTimer) clearTimeout(osmPoiRefreshTimer);
+    osmPoiRefreshTimer = setTimeout(loadOpenStreetMapBusinesses, 700);
+  }
+
+  map.on('load', async function() {
+    mapLoaded = true;
+    await loadBusinesses();
+    queueOpenStreetMapBusinesses();
+  });
+  map.on('moveend', queueOpenStreetMapBusinesses);
+  map.on('zoomend', queueOpenStreetMapBusinesses);
+
   map.on('click', function(e) {
     if (!isAdmin || !document.getElementById('addModal').classList.contains('open')) return;
     const lat = e.lngLat.lat.toFixed(6), lng = e.lngLat.lng.toFixed(6);
@@ -711,8 +843,26 @@ async function uploadBusinessImage(file, folder) {
   function safeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   }
+  function normalizeBusinessCategory(value) {
+    const raw = String(value || '').trim();
+    const key = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const groups = {
+      'Sabores de Loreto': ['restaurantes y alimentos', 'restaurante', 'cafeteria', 'panaderia', 'alimentos', 'sabores de loreto'],
+      'Turismo y Experiencias': ['hospedaje', 'turismo y excursiones', 'hotel', 'tours', 'vive loreto', 'turismo y experiencias'],
+      'Compras y Comercios': ['comercios y tiendas', 'supermercados y abarrotes', 'papelerias e impresion', 'compras y comercios', 'tienda', 'supermercado'],
+      'Salud y Bienestar': ['salud y servicios profesionales', 'belleza y bienestar', 'mascotas y veterinarias', 'salud y bienestar', 'farmacia', 'veterinaria'],
+      'Profesionales y Negocios': ['oficina nexus', 'profesionales y negocios', 'educacion', 'servicios profesionales'],
+      'Servicios y Soluciones': ['construccion y mantenimiento', 'transporte', 'conectividad y seguridad', 'automotriz', 'servicios funerarios', 'lavanderias y tintorerias', 'servicios y soluciones'],
+      'Entretenimiento y Cultura': ['vida social y entretenimiento', 'musicos, artistas y entretenimiento', 'deportes y recreacion', 'entretenimiento y cultura'],
+      'Servicios Públicos': ['gobierno', 'bancos y servicios financieros', 'gasolineras', 'tramites y gestoria', 'iglesias y centros religiosos', 'servicios publicos']
+    };
+    for (const [canonical, aliases] of Object.entries(groups)) {
+      if (aliases.includes(key)) return canonical;
+    }
+    return raw;
+  }
   function fromRow(row) {
-    return { id: row.id, name: row.nombre || '', category: row.categoria || '', desc: row.descripcion || '',
+    return { id: row.id, name: row.nombre || '', category: normalizeBusinessCategory(row.categoria), desc: row.descripcion || '',
       phone: row.telefono || '', whatsapp: row.whatsapp || '', address: row.direccion || '',
       lat: Number(row.lat), lng: Number(row.lng), hours: row.horario || '', website: row.sitio_web || '',
             facebook: row.facebook || '', instagram: row.instagram || '', logo: row.logo_url || '', photos: row.fotos || [] };
@@ -771,6 +921,13 @@ async function uploadBusinessImage(file, folder) {
       markers[c.id] = marker;
      }                 
     });
+    if (mapLoaded) {
+      osmPoiMarkers.forEach((marker, id) => {
+        const poi = osmPoiCache.get(id);
+        if (poi && isCoveredByNexusPoi(poi)) { marker.remove(); osmPoiMarkers.delete(id); }
+      });
+      queueOpenStreetMapBusinesses();
+    }
   }
   function focusClient(id) { const c = clients.find(x => String(x.id) === String(id)); if (!c || !markers[id]) return; map.flyTo({center:[c.lng,c.lat],zoom:17}); markers[id].togglePopup(); }
   function openLogin() { document.getElementById('loginMessage').textContent=''; document.getElementById('loginModal').classList.add('open'); }
@@ -1166,31 +1323,16 @@ async function uploadBusinessImage(file, folder) {
     'Siguiente':'Next',
     'Buscar negocio, servicio, colonia o palabra clave en Loreto...':'Search businesses, services, neighborhoods, or keywords in Loreto...',
     'Categorías':'Categories',
-    'Gobierno':'Government & Public Offices',
-    'Bancos y Servicios Financieros':'Banks & Financial Services',
-    'Gasolineras':'Gas Stations',
-    'Restaurantes y Alimentos':'Restaurants & Dining',
-    'Vida Social y Entretenimiento':'Entertainment & Nightlife',
-    'Hospedaje':'Hotels & Lodging',
-    'Turismo y Excursiones':'Tours & Local Experiences',
-    'Músicos, Artistas y Entretenimiento':'Musicians, Artists & Performers',
-    'Comercios y Tiendas':'Shopping & Retail',
-    'Salud y Servicios Profesionales':'Healthcare & Professional Services',
-    'Belleza y Bienestar':'Beauty & Wellness',
-    'Construcción y Mantenimiento':'Home Improvement & Maintenance',
-    'Transporte':'Transportation Services',
-    'Conectividad y Seguridad':'Internet, Telecom & Security',
-    'Trámites y Gestoría':'Permits & Administrative Services',
-    'Oficina NEXUS':'NEXUS Office',
-    'Iglesias y Centros Religiosos':'Churches & Places of Worship',
-    'Supermercados y Abarrotes':'Grocery Stores & Supermarkets',
-    'Deportes y Recreación':'Sports & Recreation',
-    'Educación':'Schools & Education',
-    'Automotriz':'Auto Services & Repair',
-    'Mascotas y Veterinarias':'Pet Services & Veterinarians',
-    'Papelerías e Impresión':'Office Supplies & Printing',
-    'Servicios Funerarios':'Funeral Homes & Services',
-    'Lavanderías y Tintorerías':'Laundry & Dry Cleaning',
+    'Ver todos':'View all',
+    'Sabores de Loreto':'Taste of Loreto',
+    'Turismo y Experiencias':'Tourism & Experiences',
+    'Vive Loreto':'Tourism & Experiences',
+    'Compras y Comercios':'Shopping & Local Stores',
+    'Salud y Bienestar':'Health & Wellness',
+    'Profesionales y Negocios':'Professional & Business Services',
+    'Servicios y Soluciones':'Home & Local Services',
+    'Entretenimiento y Cultura':'Entertainment & Culture',
+    'Servicios Públicos':'Public Services',
     'Negocios y Servicios Activos':'Listed Businesses & Services',
     'resultados':'results',
     'Tip operativo:':'Quick tip:',
@@ -1327,10 +1469,14 @@ async function uploadBusinessImage(file, folder) {
     if(lang==='en') {
       translated = translated.replace(/^Mostrando (\d+)–(\d+) de (\d+) resultados · (\d+) registros en total$/, 'Showing $1–$2 of $3 results · $4 total records');
       translated = translated.replace(/^0 resultados · (\d+) registros en total$/, '0 results · $1 total records');
+      translated = translated.replace(/^(\d+) resultado$/, '$1 result');
+      translated = translated.replace(/^(\d+) resultados$/, '$1 results');
       translated = translated.replace(/^Coordenadas seleccionadas:/, 'Selected coordinates:');
     } else {
       translated = translated.replace(/^Showing (\d+)–(\d+) of (\d+) results · (\d+) total records$/, 'Mostrando $1–$2 de $3 resultados · $4 registros en total');
       translated = translated.replace(/^0 results · (\d+) total records$/, '0 resultados · $1 registros en total');
+      translated = translated.replace(/^(\d+) result$/, '$1 resultado');
+      translated = translated.replace(/^(\d+) results$/, '$1 resultados');
     }
     return value.replace(trimmed, translated);
   }
@@ -1367,4 +1513,4 @@ async function uploadBusinessImage(file, folder) {
 
 </body>
 </html>
-<!-- Seccion Azul Nexus -->
+<!-- Seccion Azul Nexus | POI comerciales OpenStreetMap -->
