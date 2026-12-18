@@ -689,10 +689,13 @@ async function uploadBusinessImage(file, folder) {
   map.addControl(new maplibregl.NavigationControl(), 'top-right');
 
   // Establecimientos de OpenStreetMap: capa comercial naranja, independiente de Supabase.
-  // No utiliza Directorio General ni requiere una clave de Google Maps.
+  // Consulta por zona visible para cubrir progresivamente colonias y localidades de todo Loreto.
+  // Conserva resultados en memoria y vuelve a consultar solo cuando cambia el área.
   const osmPoiMarkers = new Map();
   const osmPoiCache = new Map();
+  const osmPoiLoadedAreas = new Set();
   let osmPoiRequestRunning = false;
+  let osmPoiPending = false;
   let osmPoiLastBounds = '';
   let osmPoiRefreshTimer = null;
   const overpassEndpoints = [
@@ -733,7 +736,6 @@ async function uploadBusinessImage(file, folder) {
     return clients.some(c => {
       if (!Number.isFinite(c.lat) || !Number.isFinite(c.lng)) return false;
       const distance = distanceMeters(poi.lat, poi.lng, c.lat, c.lng);
-      // Evita ocultar negocios vecinos: distancia corta o nombre coincidente cercano.
       return distance < 15 || (poiName && poiName === normalizePoiName(c.name) && distance < 120);
     });
   }
@@ -751,13 +753,12 @@ async function uploadBusinessImage(file, folder) {
       return;
     }
     if (osmPoiMarkers.has(poi.id)) return;
-    const [type, emoji] = osmPoiType(poi.tags);
+    const [, emoji] = osmPoiType(poi.tags);
     const element = document.createElement('div');
     element.className = 'nexus-osm-marker';
     element.setAttribute('role','button');
     element.setAttribute('aria-label', poi.name);
     element.innerHTML = `<div class="nexus-osm-pin"><span>${emoji}</span></div><div class="nexus-osm-label">${safeText(poi.name)}</div>`;
-    // Los puntos naranjas muestran únicamente el nombre y el estado de información.
     const en = typeof currentLanguage !== 'undefined' && currentLanguage === 'en';
     const popup = new maplibregl.Popup({offset:24, closeButton:true}).setHTML(
       `<div class="nexus-osm-popup"><strong>${safeText(poi.name)}</strong><p>${en ? 'No information' : 'Sin información'}</p></div>`
@@ -783,15 +784,117 @@ async function uploadBusinessImage(file, folder) {
     throw lastError || new Error('No fue posible consultar OpenStreetMap');
   }
 
+  // Cobertura municipal: relación administrativa de Loreto en OpenStreetMap.
+  // Se convierte la relación administrativa 5605981 en área dentro de Overpass.
+  // La consulta incluye varias familias de etiquetas para ampliar los prospectos.
+  const loretoMunicipalRelationId = 5605981;
+  // Categorías ampliadas: no limitar la cobertura a restaurantes y tiendas.
+  // Se consultan por separado para reducir el tamaño de cada respuesta de Overpass.
+  const osmMunicipalGroups = [
+    'nwr["name"]["amenity"]',
+    'nwr["name"]["shop"]',
+    'nwr["name"]["tourism"]',
+    'nwr["name"]["office"]',
+    'nwr["name"]["healthcare"]',
+    'nwr["name"]["craft"]',
+    'nwr["name"]["leisure"]',
+    'nwr["name"]["sport"]',
+    'nwr["name"]["public_transport"]',
+    'nwr["name"]["historic"]'
+  ];
+  const osmMunicipalGroupsDone = new Set();
+  let osmMunicipalCoverageRunning = false;
+
+  function paintVisibleOsmPois() {
+    const bounds = map.getBounds();
+    const visibleIds = new Set();
+    osmPoiCache.forEach(poi => {
+      if (bounds.contains([poi.lng, poi.lat])) {
+        visibleIds.add(poi.id);
+        renderOsmPoi(poi);
+      }
+    });
+    const showLabels = map.getZoom() >= 13;
+    osmPoiMarkers.forEach((marker, id) => {
+      if (!visibleIds.has(id)) {
+        marker.remove();
+        osmPoiMarkers.delete(id);
+      } else {
+        const label = marker.getElement().querySelector('.nexus-osm-label');
+        if (label) label.style.display = showLabels ? '' : 'none';
+      }
+    });
+  }
+
+  async function loadLoretoMunicipalCoverage() {
+    if (!mapLoaded || osmMunicipalCoverageRunning) return;
+    if (osmPoiRequestRunning) {
+      setTimeout(loadLoretoMunicipalCoverage, 1500);
+      return;
+    }
+    if (osmMunicipalGroupsDone.size === osmMunicipalGroups.length) return;
+    osmMunicipalCoverageRunning = true;
+    try {
+      for (let i = 0; i < osmMunicipalGroups.length; i++) {
+        if (osmMunicipalGroupsDone.has(i)) continue;
+        const selectors = osmMunicipalGroups[i]
+          .split(';')
+          .map(selector => `${selector}(area.loreto)`)
+          .join(';');
+        // El área OSM de una relación se identifica con el ID de relación + 3,600,000,000.
+        // Usar el ID de área directamente evita depender de map_to_area en cada consulta.
+        const loretoAreaId = 3600000000 + loretoMunicipalRelationId;
+        const query = `[out:json][timeout:60];area(${loretoAreaId})->.loreto;(${selectors};);out center tags;`;
+        try {
+          const data = await fetchOverpass(query);
+          (data.elements || []).forEach(el => {
+            const tags = el.tags || {};
+            const pos = osmElementPosition(el);
+            if (!pos || !tags.name) return;
+            const poi = {id:`${el.type}/${el.id}`, name:tags.name, tags, ...pos};
+            osmPoiCache.set(poi.id, poi);
+          });
+          osmMunicipalGroupsDone.add(i);
+          paintVisibleOsmPois();
+        } catch (error) {
+          console.warn(`No se pudo cargar el grupo municipal ${i + 1}; se reintentará:`, error);
+          // No marcarlo como completado y no bloquear los demás sectores/grupos.
+          setTimeout(loadLoretoMunicipalCoverage, 12000);
+          continue;
+        }
+      }
+    } finally {
+      osmMunicipalCoverageRunning = false;
+      if (osmPoiPending) {
+        osmPoiPending = false;
+        queueOpenStreetMapBusinesses(250);
+      }
+    }
+  }
+
   async function loadOpenStreetMapBusinesses() {
-    if (!mapLoaded || osmPoiRequestRunning || map.getZoom() < 12) return;
+    if (!mapLoaded) return;
+    if (osmPoiRequestRunning || osmMunicipalCoverageRunning) { osmPoiPending = true; return; }
+
+    // Las consultas locales complementan la cobertura municipal mientras el
+    // usuario explora el mapa. Se conservan para cubrir POI nuevos o no incluidos
+    // en la relación administrativa.
+    if (map.getZoom() < 11) {
+      paintVisibleOsmPois();
+      return;
+    }
     const bounds = map.getBounds();
     const bbox = [bounds.getSouth(), bounds.getWest(), bounds.getNorth(), bounds.getEast()];
     const boundsKey = bbox.map(n => n.toFixed(3)).join(',');
-    if (boundsKey === osmPoiLastBounds) return;
+    if (boundsKey === osmPoiLastBounds) {
+      paintVisibleOsmPois();
+      return;
+    }
+
     osmPoiRequestRunning = true;
+    osmPoiPending = false;
     const box = bbox.join(',');
-    const query = `[out:json][timeout:25];(nwr["name"]["amenity"~"restaurant|cafe|fast_food|food_court|bar|pub|ice_cream|pharmacy|bank|atm|fuel|clinic|doctors|dentist|hospital|car_rental|car_repair|marketplace|cinema|theatre|nightclub|veterinary|laundry|beauty_salon|hairdresser|bakery"](${box});nwr["name"]["shop"](${box});nwr["name"]["tourism"~"hotel|motel|guest_house|hostel|apartment|attraction|museum|information"](${box});nwr["name"]["office"](${box});nwr["name"]["healthcare"](${box});nwr["name"]["craft"](${box});nwr["name"]["leisure"~"fitness_centre|sports_centre|sports_hall"](${box}););out center tags;`;
+    const query = `[out:json][timeout:35];(nwr["name"]["amenity"~"restaurant|cafe|fast_food|food_court|bar|pub|ice_cream|pharmacy|bank|atm|fuel|clinic|doctors|dentist|hospital|car_rental|car_repair|marketplace|cinema|theatre|nightclub|veterinary|laundry|beauty_salon|hairdresser|bakery"](${box});nwr["name"]["shop"](${box});nwr["name"]["tourism"~"hotel|motel|guest_house|hostel|apartment|attraction|museum|information"](${box});nwr["name"]["office"](${box});nwr["name"]["healthcare"](${box});nwr["name"]["craft"](${box});nwr["name"]["leisure"~"fitness_centre|sports_centre|sports_hall"](${box}););out center tags;`;
     try {
       const data = await fetchOverpass(query);
       osmPoiLastBounds = boundsKey;
@@ -802,35 +905,38 @@ async function uploadBusinessImage(file, folder) {
         const poi = {id:`${el.type}/${el.id}`, name:tags.name, tags, ...pos};
         osmPoiCache.set(poi.id, poi);
       });
-      // Mantiene en pantalla los puntos del área consultada y evita duplicar clientes NEXUS.
-      const visibleIds = new Set();
-      osmPoiCache.forEach(poi => {
-        if (bounds.contains([poi.lng, poi.lat])) {
-          visibleIds.add(poi.id);
-          renderOsmPoi(poi);
-        }
-      });
-      osmPoiMarkers.forEach((marker, id) => {
-        if (!visibleIds.has(id)) { marker.remove(); osmPoiMarkers.delete(id); }
-      });
+      paintVisibleOsmPois();
     } catch (error) {
       console.warn('No se pudieron cargar los establecimientos de OpenStreetMap:', error);
-      // No interrumpe el mapa ni los marcadores propios de NEXUS.
-    } finally { osmPoiRequestRunning = false; }
+    } finally {
+      osmPoiRequestRunning = false;
+      if (osmPoiPending) {
+        osmPoiPending = false;
+        queueOpenStreetMapBusinesses(250);
+      }
+      if (osmMunicipalGroupsDone.size < osmMunicipalGroups.length) {
+        setTimeout(loadLoretoMunicipalCoverage, 700);
+      }
+    }
   }
 
-  function queueOpenStreetMapBusinesses() {
+  function queueOpenStreetMapBusinesses(delay = 400) {
     if (osmPoiRefreshTimer) clearTimeout(osmPoiRefreshTimer);
-    osmPoiRefreshTimer = setTimeout(loadOpenStreetMapBusinesses, 700);
+    osmPoiRefreshTimer = setTimeout(loadOpenStreetMapBusinesses, delay);
   }
 
+  // Inicialización esencial: carga primero los negocios NEXUS y después los POI naranjas.
+  // Este manejador debe permanecer registrado para que mapLoaded cambie a true.
   map.on('load', async function() {
     mapLoaded = true;
     await loadBusinesses();
-    queueOpenStreetMapBusinesses();
+    queueOpenStreetMapBusinesses(250);
+    // La consulta municipal corre en segundo plano; los marcadores NEXUS
+    // permanecen disponibles mientras llegan los prospectos por grupos.
+    setTimeout(loadLoretoMunicipalCoverage, 900);
   });
-  map.on('moveend', queueOpenStreetMapBusinesses);
-  map.on('zoomend', queueOpenStreetMapBusinesses);
+  map.on('moveend', () => queueOpenStreetMapBusinesses());
+  map.on('zoomend', () => queueOpenStreetMapBusinesses());
 
   map.on('click', function(e) {
     if (!isAdmin || !document.getElementById('addModal').classList.contains('open')) return;
